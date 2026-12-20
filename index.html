@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark">
-<meta name="version" content="5.1.0"><meta name="description" content="Evolution · Математика и ML, Python и алгоритмы, AI Agent Engineer и ML Engineer. Интерактивный атлас с разборами кода на русском и английском языках."><title>Evolution · Атлас знаний</title>
+<meta name="version" content="5.1.1"><meta name="description" content="Evolution · Математика и ML, Python и алгоритмы, AI Agent Engineer и ML Engineer. Интерактивный атлас с разборами кода на русском и английском языках."><title>Evolution · Атлас знаний</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#edf2fc;--text:#c7d2e3;--dim:#95a6be;--a:#6df0d2;--b:#a99afa;--edge:#253040;--bg:#060b14;--surface:#0e1624;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--head:66px;--panel:clamp(420px,35vw,590px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -691,6 +691,13 @@ let W=0,H=0,dpr=1,cx,cy,rx,ry,scene,cam={z:1,x:0,y:0,yaw:0,pitch:0},over,draggin
 const resetCam=()=>Object.assign(cam,{z:1,x:0,y:0,yaw:0,pitch:0})
 let seed=51
 function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+function countLabel(n,words,en){
+ const last=n%10,teens=n%100>=11&&n%100<=14
+ const form=teens?2:last===1?0:last>=2&&last<=4?1:2
+ return n+' '+(lang?en+(n===1?'':'s'):words[form])
+}
+const topicCount=n=>countLabel(n,['тема','темы','тем'],'topic')
+const linkCount=n=>countLabel(n,['связь','связи','связей'],'link')
 function sceneData(){
  const local=s.mode==='local',overview=s.mode==='overview',route=s.mode==='route',tree=s.tree&&!overview&&!route
  let nodes=[],edges=[],stats='',ranks=new Map(),add=(k,depth=0,kind='')=>{
@@ -702,7 +709,7 @@ function sceneData(){
   const map=new Map()
   E.forEach(k=>{let [a,b]=pair(k).map(q=>N[q].g);if(a===b)return;let j=a+'-'+b;map.set(j,(map.get(j)||0)+1)})
   for(let [j,v] of map){let [a,b]=j.split('-').map(Number);if(v>=(py?2:4))edges.push({a:nodes[a],b:nodes[b],n:v,k:'g'+j})}
-  stats=`${gs.length} ${t('разделов','fields')}  ·  ${ids.length} ${t('тем','topics')}  ·  ${E.length} ${t('связей','links')}`
+  stats=`${gs.length} ${t('разделов','fields')}  ·  ${topicCount(ids.length)}  ·  ${linkCount(E.length)}`
  }else if(local){
   const k=s.id
   add(k,0,'root')
@@ -749,7 +756,7 @@ function sceneData(){
    if(local&&!links&&a.depth===b.depth&&k!==s.edge)continue
    edges.push({a,b,k});a.deg++;b.deg++
   }
-  if(!route&&!local)stats=nodes.length+' '+t('тем','topics')+'  ·  '+edges.length+' '+t('связей','links')
+  if(!route&&!local)stats=topicCount(nodes.length)+'  ·  '+linkCount(edges.length)
  }
  tagScene(nodes,edges,overview)
  $('status').innerHTML=route?esc(stats):stats
@@ -927,8 +934,8 @@ function tip(x,y){
  canvas.style.cursor='pointer'
  let v=over.v,e=over.e
  if(over.heading!=null)h.innerHTML=esc(group(over.heading))+' · '+perGroup[over.heading].length
- else if(scene.overview)h.innerHTML=v?esc(v.txt)+`<small>${perGroup[v.k].length} ${t('тем · открыть раздел','topics · open field')}</small>`:esc(e.a.txt+' → '+e.b.txt)+`<small>${e.n} ${t('связей','links')}</small>`
- else if(v)h.innerHTML=esc(v.txt)+`<small>${kinds[nodeType[v.k]][4]} ${esc(kindName(nodeType[v.k]))} · ${esc(group(N[v.k].g))} · ${nbr(v.k).length} ${t('связей','links')}</small>`
+ else if(scene.overview)h.innerHTML=v?esc(v.txt)+`<small>${topicCount(perGroup[v.k].length)} · ${t('открыть раздел','open field')}</small>`:esc(e.a.txt+' → '+e.b.txt)+`<small>${linkCount(e.n)}</small>`
+ else if(v)h.innerHTML=esc(v.txt)+`<small>${kinds[nodeType[v.k]][4]} ${esc(kindName(nodeType[v.k]))} · ${esc(group(N[v.k].g))} · ${linkCount(nbr(v.k).length)}</small>`
  else h.innerHTML=esc(factText(e.k))+`<small>${esc(lang?data.e[e.k][1]:facts[e.k][2])}</small>`
  h.hidden=false;h.style.left=clamp(x+14,6,W-h.offsetWidth-7)+'px';h.style.top=clamp(y+20,4,H-h.offsetHeight-8)+'px'
  requestPaint()
@@ -1838,8 +1845,9 @@ function paper(){
 
 
 
-function closePop(){pop='';$('dialog').close();$('dbody').replaceChildren();lastSpin=0;requestPaint()}
+function closePop(){if(pop==='career')clearCourseAddress();pop='';$('dialog').close();$('dbody').replaceChildren();lastSpin=0;requestPaint()}
 function modal(id,title,content){
+ if(pop==='career'&&id!=='career')clearCourseAddress()
  entrance=0
  pop=id;$('dtop').innerHTML=`<h2>${esc(title)}</h2>`+fill+ic('dismiss','close',t('Закрыть','Close'))
  $('dbody').innerHTML=content;$('dbody').scrollTop=0
@@ -2197,7 +2205,19 @@ function trailList(){
   return `<button class="trailCard ${id}" data-a="career:${id}"><span>${esc(v.title[lang])}</span><small>${count} / ${arr.length}</small><progress max="${arr.length}" value="${count}"></progress></button>`
  }).join('')}</div>`
 }
+let courseAddress=null
+function clearCourseAddress(){
+ if(!courseAddress)return
+ const {base,current}=courseAddress
+ courseAddress=null
+ if(location.hash===current){
+  try{history.replaceState(null,'',location.pathname+location.search+base)}catch{}
+ }
+}
 function career(id){
+ const base=courseAddress?.base??location.hash,current='#python/'+dim+'/'+id
+ courseAddress={base,current}
+ try{history.replaceState(null,'',location.pathname+location.search+current)}catch{}
  const trail=careers[id],arr=trailIds(id),start=firstPending(id)
  let stages=trail.units.map((unit,j)=>{
   const items=unit[2].split(' '),n=items.filter(k=>done.has(k)).length
