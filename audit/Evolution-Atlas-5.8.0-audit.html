@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution Atlas · Проверка объяснений · 5.8.0</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;color:#142c39;background:#f2f5f6;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,blockquote{margin:0}a{color:#006f69;text-underline-offset:3px}a:hover{color:#9e451d}
+header{background:#102e3d;color:#fff;padding:22px 0 34px;border-top:4px solid #45c7ad}
+main,.wrap{max-width:1070px;width:92%;margin:auto}
+.brand,.row,.meta,.stats,.choices,.bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand,.row,.bottom{justify-content:space-between}
+.brand{font-size:12px;text-transform:uppercase;letter-spacing:1.55px;font-weight:650;color:#a6e4d7}
+.brand span+span{color:#b4c9d4;letter-spacing:1px}
+h1{font-size:clamp(29px,4.7vw,46px);line-height:1.14;letter-spacing:-1.1px;margin:32px 0 12px}
+.lead{max-width:770px;color:#d9e7ed;font-size:17px}
+.stats{margin-top:24px;gap:16px 35px;font-size:14px;color:#c7dce5}
+.stats b{font:600 23px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:white;margin-right:5px}
+.overview{margin:22px 0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button,input,select{font:inherit;color:inherit;background:white;border-radius:9px;border:1px solid #cad7dc;padding:10px 12px;min-width:0}
+button,summary,select{cursor:pointer}button:hover,select:hover{border-color:#177368}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2689a6;outline-offset:3px}
+button[aria-pressed=true]{background:#e0f6ee;border:1px solid #168175;box-shadow:0 0 0 1px #168175}
+.overview button{display:flex;align-items:center;text-align:left;gap:13px;font-size:14px;font-weight:600;line-height:1.23;padding:14px}
+.overview strong{font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-.7px;color:var(--ink)}
+.c0{--ink:#a53629;--tint:#fff0eb}.c1{--ink:#825205;--tint:#fff2d6}.c2{--ink:#315998;--tint:#eaf1ff}.c3{--ink:#69547e;--tint:#f0eafa}
+details{border-block:1px solid #d5dfe2;padding:12px 0;margin:20px auto;color:#435b65;font-size:14px}
+summary{font-weight:620;color:#153447}details p{max-width:900px;margin-top:10px}
+.focus{font-size:15px;max-width:950px;line-height:1.55;color:#385463}
+.focus b{color:#122e3c}.focus a{font-weight:600}
+.controls{margin:25px 0 0;display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:10px;font-size:14px}
+.controls input,.controls select{width:100%;min-height:44px}
+.choices{gap:7px;margin:12px 0 20px;font-size:13px}
+.choices button{padding:7px 12px;border-radius:20px}
+#reset{border-color:transparent;background:none;margin-left:auto;text-decoration:underline;text-underline-offset:4px;color:#40606e}
+h2{font-size:21px;letter-spacing:-.35px}.row{margin:20px 0 14px}
+#status,.minor,.bottom{color:#516a76;font-size:13px}
+article{border:1px solid #d9e2e5;background:white;border-radius:14px;padding:22px 26px;margin:0 0 14px;overflow-wrap:anywhere;box-shadow:0 2px 3px #18384304;scroll-margin-top:12px}
+article:target{border-color:#117767;box-shadow:0 0 0 2px #117767}
+.meta{gap:8px;font-size:13px;color:#556b77}.num{font-variant-numeric:tabular-nums;text-decoration:none;color:#62757f}
+.badge{color:var(--ink);background:var(--tint);padding:3px 9px;border-radius:16px;font-weight:650;font-size:12px}
+.meta .priority{font-size:12px;font-weight:650;color:#983b2d}.meta .open{margin-left:auto;font-weight:600}
+h3{font-size:22px;letter-spacing:-.4px;line-height:1.25;margin:13px 0 4px}
+blockquote{border-left:3px solid #9aadb8;padding:8px 14px;margin:15px 0 14px;background:#f4f6f7;color:#364f5c;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;font-size:15px}
+.grid b{display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.problem b{color:#667983}.solution b{color:#007163}.solution{color:#10493e}
+.bottom{justify-content:flex-start;margin-top:12px}.bottom a{font-weight:550}
+#none{padding:28px 0}.totop{position:fixed;bottom:15px;right:14px;background:#163848;color:white;text-decoration:none;padding:9px 15px;border-radius:24px;font-size:18px}
+footer{padding:15px 0 55px;color:#526b76;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:850px){.overview{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr;gap:14px}.stats{gap:14px 20px}article{padding:19px}}
+@media(max-width:540px){.overview button{font-size:12px;gap:8px;padding:10px 9px}.overview strong{font-size:23px}
+header{padding-bottom:25px}.brand{gap:4px}.lead{font-size:15px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}.stats b{font-size:19px}
+.controls{grid-template-columns:1fr}.meta .open{margin-left:0}h3{font-size:20px}.meta{font-size:12px}blockquote{font-size:15px;padding:8px 10px}.choices{gap:6px}#reset{margin-left:0}.row{gap:4px}
+article{padding:15px}input,select{font-size:16px}.focus{font-size:14px}}
+@media print{body{background:white;color:black;font-size:10pt}header{color:#132d38;background:white;padding:10px 0}.brand,.brand span+span,.lead,.stats,.stats b{color:#243947}main,.wrap{width:100%}article{break-inside:avoid;box-shadow:none;padding:12px}article h3{font-size:15pt}.grid,blockquote{font-size:10pt}.controls,.choices,.overview,.totop,details,.open{display:none}a{text-decoration:none}h1{font-size:24pt;margin:14px 0 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="brand"><span>Evolution Atlas &nbsp; / &nbsp; 5.8.0</span><span>Русская версия · 21 декабря 2026</span></div>
+<h1>Проверка объяснений и терминов</h1>
+<p class="lead">В 152 фрагментах есть что уточнить. В начале списка — 17 мест, где формулировка меняет результат вычисления, вывод из примера или ход доказательства.</p>
+<div class="stats"><span><b>488</b> тем</span><span><b>1 427</b> связей</span><span><b>28</b> графов вывода</span><span><b>488 из 488</b> примеров совпали с эталоном</span></div>
+</div></header>
+<main>
+<div class="overview" aria-label="Фильтр по типу замечания"><button class="c0" data-type="ошибка" aria-pressed="false"><strong>28</strong>Ошибок</button><button class="c1" data-type="условие" aria-pressed="false"><strong>62</strong>Уточнения условий</button><button class="c2" data-type="термин" aria-pressed="false"><strong>45</strong>Уточнений терминов</button><button class="c3" data-type="редактура" aria-pressed="false"><strong>17</strong>Правок изложения</button></div>
+<p class="focus"><b>С чего начать</b> &nbsp; В <a href="#n1">доказательстве спуска</a> пропущен модуль, в <a href="#n2">примере с матрицей</a> перепутаны объект и его определитель, в <a href="#n3">поиске соседа</a> сравниваются величины в разных единицах. Из всех замечаний 47 относятся к рёбрам, ещё 29 — к названиям и кратким карточкам.</p>
+<details><summary>Как проходила проверка и что означают категории</summary>
+<p>В треке математики и ML 277 тем, в Python — 211. Внутри треков соответственно 775 и 594 связи, между треками 58. Одно замечание соответствует одному фрагменту. В одной теме может быть несколько замечаний.</p>
+<p><b>Ошибка</b> меняет смысл определения, формулу, логический вывод или результат примера. В категории <b>«Пропущенное условие»</b> указано, когда утверждение верно. В <b>терминах</b> уточняется название объекта или обозначение. <b>Редактура</b> устраняет двусмысленность. Предлагаемые правки учитывают контекст и иногда охватывают соседнее предложение.</p>
+<p>Проверены русские материалы обоих треков. В каждой теме просмотрены ключевые определения и примеры. У спорных фраз проверены контекст, обозначения и условия применимости. Проверка не гарантирует, что в остальных абзацах нет ошибок.</p><p>Примеры выполнены локально в CPython 3.14.5. Сравнение со встроенным ответом учитывает все символы, кроме пробельных в конце вывода. Дополнительные примеры, требующие внешних библиотек и сервисов, в это число не входят.</p><p>По связям и выводам выполнен обзор формулировок с подробной проверкой спорных мест. Численные тесты проекта прошли для 28 графов и 56 маршрутов. Совпадение чисел не доказывает правильность каждого объяснения.</p><p>Цитата привязана к полю русской версии 5.8.0 и сверена с файлом сайта. В кратких карточках и на рёбрах могут встречаться другие формулировки, чем в основной статье. Ссылки открывают текущий сайт, который может обновиться. Правки на сайт не вносились.</p>
+<p>В разделе «Выводы и лаборатория» есть замечания к двум выводам и одной подписи. Проверка примеров и навигации выполнена программно на локальной копии. Внешние материалы указаны у отдельных замечаний.</p>
+<p>Для темы «Доказательство» используйте <a href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/all/proof" target="_blank" rel="noopener noreferrer">ссылку через общий граф</a>. Короткий адрес с фрагментом #3d/proof открывает раздел выводов.</p>
+</details>
+<div class="controls">
+<input type="search" placeholder="Тема, термин или цитата" id="search" aria-label="Поиск по тексту">
+<select id="track" aria-label="Трек"><option value="">Все треки</option><option value="m">Математика и ML</option><option value="p">Python и алгоритмы</option><option value="f">Выводы и лаборатория</option></select>
+<select id="group" aria-label="Раздел"><option value="">Все разделы</option><option value="Основания" data-track="m">Основания (9)</option><option value="Линейная алгебра" data-track="m">Линейная алгебра (17)</option><option value="Матанализ" data-track="m">Матанализ (12)</option><option value="Вероятность" data-track="m">Вероятность (19)</option><option value="Статистика и информация" data-track="m">Статистика и информация (6)</option><option value="Машинное обучение" data-track="m">Машинное обучение (14)</option><option value="Нейросети и LLM" data-track="m">Нейросети и LLM (11)</option><option value="Агенты и MARL" data-track="m">Агенты и MARL (12)</option><option value="Основы Python" data-track="p">Основы Python (4)</option><option value="Коллекции и память" data-track="p">Коллекции и память (4)</option><option value="Функции и объекты" data-track="p">Функции и объекты (5)</option><option value="Данные и практика" data-track="p">Данные и практика (3)</option><option value="Структуры данных" data-track="p">Структуры данных (6)</option><option value="Поиск и сортировка" data-track="p">Поиск и сортировка (1)</option><option value="Проектирование алгоритмов" data-track="p">Проектирование алгоритмов (2)</option><option value="Графы и пути" data-track="p">Графы и пути (5)</option><option value="Модель объектов и ООП" data-track="p">Модель объектов и ООП (3)</option><option value="Инженерия и конкурентность" data-track="p">Инженерия и конкурентность (4)</option><option value="ML на Python" data-track="p">ML на Python (10)</option><option value="Агенты на Python" data-track="p">Агенты на Python (2)</option><option value="Выводы и лаборатория" data-track="f">Выводы и лаборатория (3)</option></select>
+<select id="area" aria-label="Место"><option value="">Все материалы</option><option value="Статья">Статья (73)</option><option value="Карточка">Карточка (29)</option><option value="Связь">Связь (47)</option><option value="Вывод">Вывод (2)</option><option value="Лаборатория">Лаборатория (1)</option></select>
+</div>
+<div class="choices"><button id="first" aria-pressed="false">В первую очередь · 17</button><button id="onlyedge" aria-pressed="false">Только связи · 47</button><button id="reset">Сбросить фильтры</button></div>
+<noscript>Все замечания приведены ниже. Для поиска по странице воспользуйтесь сочетанием клавиш Ctrl+F или ⌘F.</noscript>
+<section aria-label="Список замечаний"><div class="row"><h2>Замечания и правки</h2><span id="status" role="status">Показано 152 из 152</span></div>
+<p id="none" hidden>По вашему запросу ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+<article id="n1" class="c0" data-kind="ошибка" data-area="Статья" data-group="Матанализ" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n1">№ 001</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/gradient/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Градиент</h3><div class="minor">Статья · вывод направления спуска</div>
+ <blockquote>модуль остатка меньше половины первого слагаемого, следовательно, функция убывает.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Первое слагаемое −t‖g‖² отрицательно при t &gt; 0 и g ≠ 0. Неотрицательный модуль остатка не может быть меньше отрицательного числа. Из оценки также не следует монотонность на всём отрезке.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если g ≠ 0, то при достаточно малом t &gt; 0 выполняется |r(−tg)| &lt; t‖g‖²/2. Поэтому f(p − tg) − f(p) &lt; −t‖g‖²/2 &lt; 0. Такой шаг уменьшает значение функции по сравнению с исходной точкой.</p></div></div></article>
+<article id="n2" class="c0" data-kind="ошибка" data-area="Статья" data-group="Нейросети и LLM" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n2">№ 002</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m30/8" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Attention, MoE и SSM</h3><div class="minor">Статья · пример с определителями двух блоков</div>
+ <blockquote>Внешнее произведение столбца и строки даёт ноль.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Код строит ненулевую матрицу со строками (3, 6) и (4, 8). Нулю равен её определитель.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Произведение столбца (3, 4)ᵀ и строки (1, 2) даёт матрицу со строками (3, 6) и (4, 8). Строки пропорциональны, поэтому определитель равен нулю.</p></div></div></article>
+<article id="n3" class="c0" data-kind="ошибка" data-area="Статья" data-group="Структуры данных" data-priority="1" data-track="p">
+ <div class="meta"><a class="num" href="#n3">№ 003</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/kdtree/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>k-d-дерево и ближайшие соседи</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Когда одна эта нижняя граница уже превосходит B, улучшить ответ в ветви невозможно.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Предыдущая фраза даёт нижнюю границу расстояния |q − c|, а B измеряется в квадратных единицах. При B = 0,25 и |q − c| = 0,4 прямое сравнение ошибочно отсечёт точку на расстоянии 0,4. В коде проверка верна.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Вклад этой координаты в квадрат расстояния не меньше (q − c)². Если (q − c)² &gt; B, в дальней ветви нет кандидата с таким же или меньшим расстоянием.</p></div></div></article>
+<article id="n4" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Нейросети и LLM" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n4">№ 004</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m28" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Предобучение трансформера</h3><div class="minor">Карточка, формула средней потери</div>
+ <blockquote>L = −(1/T) Σₜ ln p(xₜ | x₁,…,xₜ₋₁)</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В карточке T обозначает длину строки без символа начала. Это T − 1 целей. В примере с четырьмя токенами среднее нужно считать по трём потерям. В другой записи T может означать число предсказываемых токенов, и тогда деление на T корректно.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для T ≥ 2 токенов без символа начала L = −(1/(T − 1)) ∑ₜ₌₂ᵀ ln p(xₜ | x₁,…,xₜ₋₁). Если предсказываем и первый токен по символу начала, делим сумму T потерь на T.</p></div></div></article>
+<article id="n5" class="c0" data-kind="ошибка" data-area="Статья" data-group="ML на Python" data-priority="1" data-track="p">
+ <div class="meta"><a class="num" href="#n5">№ 005</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/regular/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Регуляризация и ранняя остановка</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Без штрафа минимум равен 3.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Здесь смешаны значение функции и точка минимума. При w = 3 величина (w − 3)² равна нулю. Если принять 3 за значение потери, сравнение со штрафом даст неверный результат.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Без штрафа функция (w − 3)² достигает минимума 0 при w = 3. С добавкой 0,2w² точка минимума смещается к w = 2,5, а значение J в ней равно 1,5.</p></div></div></article>
+<article id="n6" class="c0" data-kind="ошибка" data-area="Связь" data-group="Машинное обучение" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n6">№ 006</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/vector~m8" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Вектор → Python и NumPy</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>У массива x = [2,4,6] срез x[::2] показывает 2 и 6. Запись 9 на вторую позицию среза меняет весь вектор на [2,4,9].</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В Python выражение x = [2,4,6] создаёт список. Если выполнить y = x[::2] и затем y[1] = 9, у списка x последнее число останется равным 6. Пример требует массива NumPy.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть x = np.array([2, 4, 6]). Обычный срез y = x[::2] даёт представление со значениями 2 и 6. После y[1] = 9 меняется и x. Теперь в нём 2, 4 и 9. У списка Python такой срез создал бы отдельный список.</p></div></div><div class="bottom"><a href="https://numpy.org/doc/stable/user/basics.indexing.html#basic-indexing" target="_blank" rel="noopener noreferrer">Справка · numpy.org ↗</a></div></article>
+<article id="n7" class="c0" data-kind="ошибка" data-area="Связь" data-group="Машинное обучение" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n7">№ 007</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/matrix~m8" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Матрица отображения → Python и NumPy</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Форма массива указывает, по какой оси находятся объекты и по какой признаки.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Форма хранит размеры осей. Например, у квадратной матрицы транспонирование сохранит форму, хотя роли строк и столбцов поменяются.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Форма массива задаёт длину каждой оси. Роль осей задаём отдельно. Например, в матрице X формы (n, d) договоримся хранить n объектов по строкам и d признаков по столбцам.</p></div></div><div class="bottom"><a href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.shape.html" target="_blank" rel="noopener noreferrer">Справка · numpy.org ↗</a></div></article>
+<article id="n8" class="c0" data-kind="ошибка" data-area="Связь" data-group="Линейная алгебра" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n8">№ 008</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_elimination~algebra_determinant" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Метод Гаусса → Определитель</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>При исключении без масштабирования строк определитель равен произведению ведущих элементов с поправкой на чётность перестановки строк.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У вырожденной diag(2, 0) единственный ведущий элемент равен 2, а определитель равен нулю. Нулевые диагональные элементы нельзя пропускать.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При исключении без масштабирования строк det A = (−1)ˢ · u₁₁⋯uₙₙ, где U — полученная верхнетреугольная матрица, а s — число обменов строк. Если ведущих элементов меньше n, определитель равен нулю.</p></div></div></article>
+<article id="n9" class="c0" data-kind="ошибка" data-area="Связь" data-group="Линейная алгебра" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n9">№ 009</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/rank~ranknull" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ранг → Ранг и дефект</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Иначе их ненулевая комбинация пришла бы из ядра, нарушив независимость полного базиса.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Образ любого элемента ядра равен нулю. При зависимости образов нулю равна комбинация образов с коэффициентами, среди которых есть ненулевые. В ядро попадает комбинация исходных добавленных векторов.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если бы образы были зависимы, нашлись бы не все нулевые коэффициенты cⱼ с Σⱼ cⱼT(vⱼ) = 0. Тогда Σⱼ cⱼvⱼ лежала бы в ядре и выражалась через его базис, что противоречит независимости полного базиса.</p></div></div></article>
+<article id="n10" class="c0" data-kind="ошибка" data-area="Статья" data-group="Статистика и информация" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n10">№ 010</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_perm" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Перестановочный тест</h3><div class="minor">Статья · вопрос о равенстве двух средних</div>
+ <blockquote>Крайнее наблюдение тогда вероятнее встретить в группе с большой дисперсией.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Большая дисперсия не упорядочивает хвостовые вероятности. Пусть в первой группе равновероятны −2 и 2, а во второй значения −10 и 10 имеют вероятность по 0,01 и ноль имеет вероятность 0,98. Средние равны нулю, дисперсии равны 4 и 2. Событие |X| &gt; 5 возможно только во второй группе.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Например, в одной группе равновероятны −1 и 1, а в другой −2 и 2. Средние совпадают, но модуль наблюдения точно выдаёт его группу. Условно на наблюдаемых значениях далеко не все перестановки меток равновероятны.</p></div></div></article>
+<article id="n11" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Нейросети и LLM" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n11">№ 011</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m22" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>VAE, GAN и потоки</h3><div class="minor">Карточка, обучение GAN</div>
+ <blockquote>GAN получает сигнал от различителя целых выборок реальных и созданных объектов.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В разобранном в статье GAN дискриминатор D(x) оценивает отдельный объект. Лишь при расчёте критерия оценки усредняют по выборкам.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В классической GAN дискриминатор оценивает каждый объект по отдельности. При обучении генератора градиент проходит через оценки созданных им объектов.</p></div></div></article>
+<article id="n12" class="c0" data-kind="ошибка" data-area="Статья" data-group="Основания" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n12">№ 012</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/calc_inverse/7" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Обратная функция</h3><div class="minor">Статья · ограничения, связь невязки с ошибкой аргумента</div>
+ <blockquote>Гарантия по длине отрезка остаётся в силе, а граница через саму невязку исчезает.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При f(x) = x³ и y = 0 невязка точно определяет модуль ошибки. Теряется линейная оценка с постоянным коэффициентом.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Оценка по длине отрезка сохраняется. При y = 0 модуль ошибки равен кубическому корню из модуля невязки. Оценить его сверху постоянным множителем модуля невязки в окрестности нуля нельзя.</p></div></div></article>
+<article id="n13" class="c0" data-kind="ошибка" data-area="Связь" data-group="Матанализ" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n13">№ 013</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/gradient~backprop" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Градиент → Обратное распространение</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Для скалярной потери каждое промежуточное значение влияет на итог.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У L = u − u производная по u равна нулю, хотя обе ветви ведут к потере. Скалярность результата этого не исключает.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для каждого промежуточного значения обратный проход суммирует вклады всех путей к скалярной потере. Сумма может оказаться нулевой.</p></div></div></article>
+<article id="n14" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Вероятность" data-priority="1" data-track="m">
+ <div class="meta"><a class="num" href="#n14">№ 014</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_beta" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Бета-распределение</h3><div class="minor">Карточка</div>
+ <blockquote>Поэтому показатели степеней хранят всю историю бинарных наблюдений в модели с общим p.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Серии 110 и 011 дают одну и ту же плотность. По параметрам нельзя восстановить порядок испытаний.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для обновления распределения общего p достаточно двух чисел — количества успехов и количества неудач. При условной независимости испытаний их порядок на результат не влияет.</p></div></div></article>
+<article id="n15" class="c0" data-kind="ошибка" data-area="Статья" data-group="Структуры данных" data-priority="1" data-track="p">
+ <div class="meta"><a class="num" href="#n15">№ 015</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/avl/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Балансировка и повороты AVL</h3><div class="minor">Статья · пошаговый разбор</div>
+ <blockquote>Прежний правый потомок 20 перейдёт в левую ветвь 30.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В разобранном дереве 30 ← 20 ← 10 у вершины 20 нет правого ребёнка. При повороте переносят поддерево целиком, в данном случае оно пусто.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Левым поддеревом узла 30 становится прежнее правое поддерево узла 20. В нашем примере оно пусто, поэтому после поворота у узла 30 нет левого ребёнка.</p></div></div></article>
+<article id="n16" class="c0" data-kind="ошибка" data-area="Статья" data-group="Структуры данных" data-priority="1" data-track="p">
+ <div class="meta"><a class="num" href="#n16">№ 016</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/sparse/8" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Разреженная таблица</h3><div class="minor">Статья · реализация</div>
+ <blockquote>Встроенный срез используется только для независимой проверки.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При построении таблицы в zip(row,row[b:]) тоже есть срез. Список row[b:] создаёт временную копию ссылок.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При построении каждого уровня срез row[b:] сдвигает второй набор минимумов на b позиций и создаёт временный список. В самой функции rmq срезов нет. Для независимой проверки используем min(a[i:j]).</p></div></div></article>
+<article id="n17" class="c0" data-kind="ошибка" data-area="Статья" data-group="Графы и пути" data-priority="1" data-track="p">
+ <div class="meta"><a class="num" href="#n17">№ 017</a><span class="badge">Ошибка</span><span class="priority">В первую очередь</span><span>Графы и пути</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/mst/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Минимальное остовное дерево</h3><div class="minor">Статья · формализация</div>
+ <blockquote>В связном графе на V ≥ 1 вершинах любое дерево содержит V − 1 ребро.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Дерево в графе может охватывать только часть вершин. Например, одно ребро треугольника с двумя его концами образует дерево, но не остов.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Каждое остовное дерево связного графа на V ≥ 1 вершинах содержит ровно V − 1 рёбер. У произвольного дерева на k вершинах число рёбер равно k − 1.</p></div></div></article>
+<article id="n18" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Основания" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n18">№ 018</a><span class="badge">Ошибка</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/order" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Порядок и неравенства</h3><div class="minor">Карточка, частичный порядок</div>
+ <blockquote>В частичном порядке некоторые пары несравнимы.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Линейный порядок удовлетворяет всем аксиомам частичного порядка. Несравнимость возможна, но не обязательна.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В частичном порядке могут встречаться несравнимые пары. Если сравнимы любые два элемента, порядок называют линейным.</p></div></div></article>
+<article id="n19" class="c0" data-kind="ошибка" data-area="Связь" data-group="Основания" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n19">№ 019</a><span class="badge">Ошибка</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/number~calc_induction" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Числа → Математическая индукция</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Каждый натуральный номер достигается конечным числом переходов от единицы к следующему числу.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В главе «Числа» ноль явно включён в ℕ. Начиная с 1 и прибавляя единицу, получить 0 нельзя.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>От 1 последовательными прибавлениями единицы достигается каждое положительное целое число. Для утверждения обо всех натуральных числах с учётом 0 начинаем индукцию с базы 0.</p></div></div></article>
+<article id="n20" class="c0" data-kind="ошибка" data-area="Связь" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n20">№ 020</a><span class="badge">Ошибка</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/increment~derivative" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Приращение → Производная</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Деление ориентированного приращения функции на тот же шаг аргумента сохраняет знак наклона при смене стороны приближения.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У f(t) = t² в нуле разностное отношение равно h. При смене стороны оно меняет знак, хотя производная существует и равна нулю.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Знак шага h учитывает направление движения. Если производная существует, разностные отношения слева и справа стремятся к одному пределу. При нулевом пределе их знаки могут различаться.</p></div></div></article>
+<article id="n21" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n21">№ 021</a><span class="badge">Ошибка</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/cov" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Ковариация</h3><div class="minor">Карточка</div>
+ <blockquote>Если большие значения встречаются вместе, положительные произведения перевешивают.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Одного совместного появления больших значений недостаточно. У трёх равновероятных пар (1,1), (1,−1), (−1,1) ковариация равна −4/9.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пара значений выше своих средних даёт положительный вклад, как и пара ниже средних. Знак ковариации определяет сумма всех вкладов с учётом их величины и вероятности.</p></div></div></article>
+<article id="n22" class="c0" data-kind="ошибка" data-area="Связь" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n22">№ 022</a><span class="badge">Ошибка</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/bootstrap~ml_bag" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Бутстрэп → Бэггинг</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Каждый набор с возвращением немного меняет частоты объектов, создавая новый вариант дерева.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При n извлечениях из n строк вероятность выбрать каждую ровно один раз равна n!/nⁿ. Например, для двух строк она равна 1/2. Даже разные частоты могут привести к одинаковым деревьям.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В каждой бутстрэп-выборке частоты объектов могут измениться. Если алгоритм чувствителен к составу выборки, полученные деревья могут дать разные прогнозы.</p></div></div></article>
+<article id="n23" class="c0" data-kind="ошибка" data-area="Статья" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n23">№ 023</a><span class="badge">Ошибка</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m14/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Рекомендации и ранжирование</h3><div class="minor">Статья · заголовок раздела о таблице предпочтений</div>
+ <blockquote>Почему наблюдений о предпочтениях всегда меньше, чем возможных пар</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Разреженность типична для больших каталогов, но слово «всегда» ошибочно. Два читателя могут оценить обе статьи. Повторных взаимодействий может быть и больше, чем различных пар.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Почему для многих пар «читатель и статья» нет оценки</p></div></div></article>
+<article id="n24" class="c0" data-kind="ошибка" data-area="Связь" data-group="Нейросети и LLM" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n24">№ 024</a><span class="badge">Ошибка</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m36~m37" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Поиск и переранжирование → RAG и длинный контекст</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Полнота первого поиска определяет, какие подтверждения попадут в число кандидатов.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Полнота сообщает долю найденного. Из двух нужных фрагментов поиск может вернуть только правило или только исключение. В обоих случаях полнота равна 1/2.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Первичный поиск определяет состав кандидатов. Полнота показывает, какую долю релевантных фрагментов удалось найти. Чтобы проверить обоснованность ответа, нужно знать и конкретные найденные фрагменты.</p></div></div></article>
+<article id="n25" class="c0" data-kind="ошибка" data-area="Карточка" data-group="Нейросети и LLM" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n25">№ 025</a><span class="badge">Ошибка</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/llm_policy" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Политика агента</h3><div class="minor">Карточка, ограничение</div>
+ <blockquote>Изменение политики меняет и набор посещаемых состояний.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Если из s одно действие ведёт в u, другое в v, то смена вероятностей с (0,5, 0,5) на (0,9, 0,1) оставляет достижимыми те же состояния. Меняются частоты.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Новая политика может изменить частоты посещения состояний. Если она перестанет выбирать некоторые действия, часть состояний может стать недостижимой.</p></div></div></article>
+<article id="n26" class="c0" data-kind="ошибка" data-area="Связь" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n26">№ 026</a><span class="badge">Ошибка</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m17~m39" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Адаптация и активное обучение → MLOps и мониторинг</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>сравнение качества внутри групп отделяет сдвиг данных от ошибки модели.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Внутри каждой группы тоже может измениться состав запросов. Например, в том же городе стало больше длинных маршрутов, и ошибка выросла при неизменной модели.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Сопоставьте доли групп и ошибки внутри каждой группы. Так можно отделить эффект изменения долей от изменения внутригрупповых ошибок. Для установления причины этих ошибок отдельно проверяют состав данных внутри групп, разметку и версию модели.</p></div></div></article>
+<article id="n27" class="c0" data-kind="ошибка" data-area="Статья" data-group="Графы и пути" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n27">№ 027</a><span class="badge">Ошибка</span><span>Графы и пути</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/paths/9" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Восстановление пути</h3><div class="minor">Статья · дальнейшее изучение</div>
+ <blockquote>В разделе Applications статьи Breadth First Search рассмотрите два обхода для поиска всех кратчайших путей через заданное ребро.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В CP-Algorithms описана другая задача. Два обхода позволяют выделить все рёбра, лежащие хотя бы на одном кратчайшем пути между заданными вершинами. Самих путей может быть экспоненциально много.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В разделе Applications статьи Breadth First Search разберите, как двумя обходами найти все рёбра, входящие хотя бы в один кратчайший путь из s в t. Для достижимой цели проверьте условие d(s, u) + 1 + d(v, t) = d(s, t) для ребра u → v.</p></div></div><div class="bottom"><a href="https://cp-algorithms.com/graph/breadth-first-search.html#applications" target="_blank" rel="noopener noreferrer">Справка · cp-algorithms.com ↗</a></div></article>
+<article id="n28" class="c0" data-kind="ошибка" data-area="Статья" data-group="Инженерия и конкурентность" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n28">№ 028</a><span class="badge">Ошибка</span><span>Инженерия и конкурентность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/cache" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Кеширование и вытеснение LRU</h3><div class="minor">Статья · самопроверка</div>
+ <blockquote>Новая версия документа 1 образует отдельный ключ и вытеснит (1, 1).</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В тексте зафиксировано содержимое документов. Параметр version обозначает версию алгоритма извлечения признаков. В коде он меняет формулу признака при том же тексте.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Документ 1 остался прежним. Для версии 2 алгоритма извлечения признаков образуется новый ключ (1, 2), который вытеснит (1, 1).</p></div></div></article>
+<article id="n29" class="c1" data-kind="условие" data-area="Связь" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n29">№ 029</a><span class="badge">Пропущенное условие</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/diff~gradient" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Дифференциал → Градиент</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>одному дифференциалу при разных метриках отвечают разные векторы.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Градиент может совпадать при разных скалярных произведениях. Например, для Df[h] = h₁ матрицы I и diag(1,2) дают один и тот же градиент (1,0).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При смене скалярного произведения представляющий дифференциал вектор может измениться. В координатах он находится из уравнения Mg = d, где M задаёт скалярное произведение, а d — столбец коэффициентов дифференциала.</p></div></div></article>
+<article id="n30" class="c1" data-kind="условие" data-area="Карточка" data-group="Основания" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n30">№ 030</a><span class="badge">Пропущенное условие</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/graph" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Граф</h3><div class="minor">Карточка, формула графа</div>
+ <blockquote>G = (V, E),   E ⊆ V × V</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В карточке граф вводится в общем виде. Упорядоченная пара задаёт направление. В начале статьи простой неориентированный граф определяется через неупорядоченные пары, поэтому запись требует ограничения.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>У ориентированного графа без кратных дуг G = (V, E), где E ⊆ V × V. В простом неориентированном графе ребро — двухэлементное множество {u, v} вершин.</p></div></div></article>
+<article id="n31" class="c1" data-kind="условие" data-area="Карточка" data-group="Основания" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n31">№ 031</a><span class="badge">Пропущенное условие</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/calc_inverse" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Обратная функция</h3><div class="minor">Карточка, обоснование обратимости</div>
+ <blockquote>Теперь для каждой строки новой таблицы нужен ответ, значит старая функция достигала всех заявленных значений.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>После перестановки столбцов в таблице по-прежнему присутствуют только достигнутые значения. Пропущенный элемент целевого множества не создаёт строку. У функции из {1} в {1, 2} с f(1) = 1 перестановка оставляет одну заполненную строку, но обратной функции на всём {1,2} нет.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Чтобы обратная функция была определена на всём Y, каждый y из Y должен встретиться в столбце результатов хотя бы один раз. Чтобы ответ был единственным, каждый y должен встретиться не более одного раза.</p></div></div></article>
+<article id="n32" class="c1" data-kind="условие" data-area="Карточка" data-group="Основания" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n32">№ 032</a><span class="badge">Пропущенное условие</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/number" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Числа</h3><div class="minor">Карточка, расширение ℚ до ℝ</div>
+ <blockquote>Вещественные числа дополняют рациональные пределами сходящихся фундаментальных последовательностей.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Если последовательность уже сходится в ℚ, её предел рационален. Ключевое свойство фундаментальной последовательности — близость поздних членов друг к другу, даже когда в ℚ предела нет.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При переходе от ℚ к ℝ предел получает каждая фундаментальная последовательность рациональных чисел, в том числе те, у которых в ℚ предела нет.</p></div></div></article>
+<article id="n33" class="c1" data-kind="условие" data-area="Связь" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n33">№ 033</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/matrix~rank" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Матрица отображения → Ранг</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Отбор независимых столбцов даёт базис образа.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Один ненулевой столбец единичной матрицы 2 × 2 уже образует независимый набор, но не порождает весь образ.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Выбираем линейно независимые столбцы, пока к ним можно добавить ещё один с сохранением независимости. Полученный максимальный набор образует базис образа.</p></div></div></article>
+<article id="n34" class="c1" data-kind="условие" data-area="Связь" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n34">№ 034</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_orthonormal~algebra_spectral" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ортонормированный базис → Спектральная теорема</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>У A = 2I любая ортонормированная пара служит собственным базисом.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Два вектора образуют базис только при размерности 2. Например, у 2I₃ ортонормированная пара собственных векторов порождает лишь плоскость.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>У A = 2I₂ любая ортонормированная пара векторов плоскости служит базисом собственных векторов.</p></div></div></article>
+<article id="n35" class="c1" data-kind="условие" data-area="Статья" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n35">№ 035</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/fnspace/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Пространство функций</h3><div class="minor">Статья · доказательство разрывности функционала значения в точке</div>
+ <blockquote>Возьмём при натуральном n функцию fₙ(t) = max(1 − nt, 0).</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В разделе «Числа» ноль включён в ℕ. Для n = 0 функция тождественно равна 1, а следующие в доказательстве выражения 1/n и 1/(3n) не определены.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для целого n ≥ 1 положим fₙ(t) = max(1 − nt, 0).</p></div></div></article>
+<article id="n36" class="c1" data-kind="условие" data-area="Связь" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n36">№ 036</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/scalar~space" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Скаляр → Линейное пространство</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Над ℝ комплексное число 2+3i требует осей 1 и i.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Одно ненулевое число само может служить базисом порождённой им вещественной прямой. Две оси нужны для описания всех комплексных чисел над ℝ.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Над ℝ базис всего пространства ℂ состоит из двух векторов, например 1 и i. В этом базисе число 2 + 3i имеет координаты (2, 3). Над ℂ достаточно одного базисного вектора 1.</p></div></div></article>
+<article id="n37" class="c1" data-kind="условие" data-area="Связь" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n37">№ 037</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/dot~norm" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Скалярное произведение → Норма и расстояние</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>При умножении вектора на себя возникает сумма квадратов координат.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Равенство справедливо для ортонормированного базиса. Например, у вектора (2,0) в базисе ((2,0),(0,1)) сумма квадратов координат равна 1, а квадрат евклидовой длины равен 4.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В ортонормированном базисе вещественного пространства ⟨x,x⟩ равно сумме квадратов координат. В произвольном базисе квадрат длины вычисляют как cᵀGc, где c — столбец координат, а G — матрица Грама базиса.</p></div></div></article>
+<article id="n38" class="c1" data-kind="условие" data-area="Статья" data-group="Линейная алгебра" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n38">№ 038</a><span class="badge">Пропущенное условие</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/center/8" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Центрирование</h3><div class="minor">Статья · вычислительный пример с двумя группами</div>
+ <blockquote>Для двух групп со средними 2 и 6 общее среднее равно 4.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Вывод зависит от численности групп, указанной в коде. Например, при размерах 1 и 3 общее среднее равно 5.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В каждой группе по два наблюдения. При групповых средних 2 и 6 общее среднее равно (2 · 2 + 2 · 6)/4 = 4.</p></div></div></article>
+<article id="n39" class="c1" data-kind="условие" data-area="Статья" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n39">№ 039</a><span class="badge">Пропущенное условие</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/convexfun/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Выпуклая функция</h3><div class="minor">Статья · вводное определение</div>
+ <blockquote>Функция выпукла, если на каждом отрезке её области определения график лежит не выше хорды, соединяющей значения на концах.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Во вводном определении пропущена выпуклость области. На множестве {0, 1} условие по содержащимся в нём отрезкам выполнено для любой функции, хотя её локальные минимумы могут иметь разную высоту. В основной части это условие есть.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Функцию называют выпуклой, если её область определения выпукла и на каждом отрезке этой области график функции лежит не выше хорды, соединяющей значения на концах отрезка.</p></div></div></article>
+<article id="n40" class="c1" data-kind="условие" data-area="Карточка" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n40">№ 040</a><span class="badge">Пропущенное условие</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/calc_numdiff" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Конечные разности</h3><div class="minor">Карточка</div>
+ <blockquote>Симметричное расположение точек снижает ошибку для гладких функций.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У гладкой функции f(x) = x³ − x⁴ в нуле при 0 &lt; h &lt; 1 ошибка правой формулы равна h² − h³, а центральной — h². Более высокий порядок точности в общем случае не гарантирует меньшую ошибку в каждом примере.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если у функции в окрестности точки непрерывна третья производная, симметрия устраняет член погрешности, пропорциональный h. В точной арифметике погрешность центральной формулы имеет порядок O(h²).</p></div></div></article>
+<article id="n41" class="c1" data-kind="условие" data-area="Связь" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n41">№ 041</a><span class="badge">Пропущенное условие</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/jacobian~hessian" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Матрица Якоби → Гессиан</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Гессиан есть матрица Якоби отображения x ↦ ∇f(x)</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В атласе градиент зависит от скалярного произведения, а гессиан определён через вторые частные производные. Для f(x) = x²/2 и ⟨u,v⟩ = 2uv гессиан равен 1, а производная градиента x/2 равна 1/2.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В ортонормированных евклидовых координатах гессиан совпадает с матрицей Якоби градиента. При постоянной матрице скалярного произведения M матрица Якоби соответствующего градиента равна M⁻¹H.</p></div></div></article>
+<article id="n42" class="c1" data-kind="условие" data-area="Связь" data-group="Матанализ" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n42">№ 042</a><span class="badge">Пропущенное условие</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/psd~convexfun" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Положительная полуопределённость → Выпуклая функция</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>полуопределённость гессиана во всех точках равносильна выпуклости функции.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Знак обязателен. У функции −x² гессиан отрицательно полуопределён во всех точках, хотя сама функция вогнута. В другом описании этой связи знак указан верно.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для дважды непрерывно дифференцируемой функции на открытой выпуклой области выпуклость равносильна положительной полуопределённости гессиана в каждой точке.</p></div></div></article>
+<article id="n43" class="c1" data-kind="условие" data-area="Связь" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n43">№ 043</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/sigma~prob" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>σ-алгебра событий → Вероятностная мера</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Шанс конкретной шестёрки может быть любым от 0 до 0,6, если 0,6 — вес чётных.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В σ-алгебре датчика чётности нет события {6}. Интервал относится к возможным продолжениям меры.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если известна лишь чётность, событие «выпала шестёрка» не входит в эту σ-алгебру. При расширении меры на все подмножества ему можно назначить любую вероятность от 0 до 0,6, распределив оставшийся вес чётных между 2 и 4.</p></div></div></article>
+<article id="n44" class="c1" data-kind="условие" data-area="Статья" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n44">№ 044</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_categorical/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Категориальное распределение</h3><div class="minor">Статья · связь логарифмической потери с расхождением Кульбака — Лейблера</div>
+ <blockquote>Разность логарифмических потерь есть расхождение Кульбака — Лейблера от эмпирического распределения к модели.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В выводе взята разность логарифмов правдоподобия, делённая на n, а в программе показаны суммарные потери. У них разный масштаб. Значение KL получается при правильном порядке вычитания средних потерь.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для средней логарифмической потери L(p) = −ℓ(p)/n имеем L(p) − L(r) = D_KL(r ∥ p). В примере код выводит суммарные потери, поэтому их разность равна n · D_KL(r ∥ p).</p></div></div></article>
+<article id="n45" class="c1" data-kind="условие" data-area="Связь" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n45">№ 045</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proj~condmean" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ортогональная проекция → Условное ожидание</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Индикаторы непересекающихся групп образуют ортогональный базис функций X.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Непересечения недостаточно. Группы должны охватывать все исходы с точностью до нулевой вероятности и различать значения X. Например, у X ∈ {0, 1, 2} две группы {0, 1} и {2} не позволяют представить саму X.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если X принимает конечное число значений, то индикаторы событий {X = x} положительной вероятности образуют ортогональный базис пространства функций от X в L².</p></div></div></article>
+<article id="n46" class="c1" data-kind="условие" data-area="Карточка" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n46">№ 046</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/joint" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Совместный закон</h3><div class="minor">Карточка</div>
+ <blockquote>Совместный закон пары (X, Y) хранит вероятности сочетаний значений. Маргинальный закон одной координаты получают суммированием по другой.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Суммирование по отдельным значениям подходит для дискретного закона. Для двух независимых равномерных величин каждая отдельная пара имеет нулевую вероятность.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В дискретном случае совместный закон задаётся таблицей вероятностей пар. Чтобы получить распределение одной координаты, суммируют по второй. Если есть совместная плотность, её интегрируют по второй координате.</p></div></div></article>
+<article id="n47" class="c1" data-kind="условие" data-area="Карточка" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n47">№ 047</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/bayes" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Теорема Байеса</h3><div class="minor">Карточка</div>
+ <blockquote>P(Gⱼ ∣ B) = P(B ∣ Gⱼ) P(Gⱼ) / P(B),  P(B) &gt; 0</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Положительность P(B) обеспечивает существование левой части. В правой части P(B ∣ Gⱼ) при P(Gⱼ) = 0 не определена. В выводе формулы оба условия названы.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При P(B) &gt; 0 и P(Gⱼ) &gt; 0 выполняется P(Gⱼ ∣ B) = P(B ∣ Gⱼ) P(Gⱼ) / P(B). Гипотеза с нулевой исходной вероятностью сохраняет нулевую вероятность.</p></div></div></article>
+<article id="n48" class="c1" data-kind="условие" data-area="Статья" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n48">№ 048</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_cind/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Условная независимость</h3><div class="minor">Статья · определитель таблицы условных вероятностей</div>
+ <blockquote>После нормировки каждой строки получим одинаковые прогнозы Y при разных X.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Нулевая строка не нормируется. Выше отдельно упомянуты ненулевые строки, это ограничение нужно сохранить и при переходе к условным вероятностям.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Делим каждую ненулевую строку на её сумму. Для всех значений X, возможных в данном режиме, получаем одно и то же условное распределение Y.</p></div></div></article>
+<article id="n49" class="c1" data-kind="условие" data-area="Связь" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n49">№ 049</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_cind~prob_markov" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Условная независимость → Цепь Маркова</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Если дождь сегодня фиксирует шанс дождя завтра на 0,7 и вчерашняя погода его не меняет, соседние с сегодняшним дни условно независимы в этой модели.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Условие проверено только для дождливого дня. Зависимость от вчерашней погоды может сохраняться, когда сегодня сухо.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть состояние дня — наличие или отсутствие дождя. Если и для дождливого, и для сухого сегодняшнего дня сведения о вчерашней погоде не меняют вероятность дождя завтра, то вчерашнее и завтрашнее состояния условно независимы при известном сегодняшнем.</p></div></div></article>
+<article id="n50" class="c1" data-kind="условие" data-area="Карточка" data-group="Вероятность" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n50">№ 050</a><span class="badge">Пропущенное условие</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_chain" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Цепное правило вероятностей</h3><div class="minor">Карточка, формула цепного правила</div>
+ <blockquote>P(A ∩ B ∩ C) = P(A) P(B ∣ A) P(C ∣ A ∩ B)</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В карточке отсутствует условие, которое указано в общей теореме. При несовместных A и B последний множитель не определён.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если P(A ∩ B) &gt; 0, то P(A ∩ B ∩ C) = P(A) P(B ∣ A) P(C ∣ A ∩ B). Если P(A ∩ B) = 0, вероятность тройного пересечения сразу равна нулю.</p></div></div></article>
+<article id="n51" class="c1" data-kind="условие" data-area="Карточка" data-group="Статистика и информация" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n51">№ 051</a><span class="badge">Пропущенное условие</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ci" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Доверительный интервал</h3><div class="minor">Карточка, формула интервала</div>
+ <blockquote>Интервал = оценка ± критическое значение × SE</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Это форма симметричного интервала относительно оценки. В той же теме при нуле отказов точная граница даёт [0, U(0)] с U(0) &gt; 0 при нулевой подстановочной стандартной ошибке.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для двустороннего нормального интервала уровня 1 − α используем θ̂ ± z(1 − α/2) · SE, где z(p) — квантиль стандартного нормального распределения уровня p. В других методах границы могут находиться на разных расстояниях от оценки.</p></div></div></article>
+<article id="n52" class="c1" data-kind="условие" data-area="Связь" data-group="Статистика и информация" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n52">№ 052</a><span class="badge">Пропущенное условие</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proj~ml_cuped" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ортогональная проекция → Корректировка CUPED</h3><div class="minor">Дополнительное ребро</div>
+ <blockquote>Если обе величины центрированы, коэффициент, минимизирующий остаточную дисперсию, совпадает с коэффициентом ортогональной проекции результата на признак.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Постоянный центрированный признак тождественно равен нулю. Проекция при этом нулевая, но её коэффициент выбрать однозначно нельзя.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для центрированных X и Y с конечными вторыми моментами и Var(X) &gt; 0 коэффициент θ = Cov(X,Y)/Var(X) минимизирует Var(Y − θX). Тогда θX — ортогональная проекция Y на линейную оболочку X.</p></div></div></article>
+<article id="n53" class="c1" data-kind="условие" data-area="Карточка" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n53">№ 053</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Деревья и ансамбли</h3><div class="minor">Карточка, границы экстраполяции</div>
+ <blockquote>В классическом дереве с постоянными ответами значения признака за пределами обучающего диапазона идут в крайний лист.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В многомерном дереве могут быть разные листья для объектов с одинаковым запредельным значением одного признака. Путь зависит и от остальных координат.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Зафиксируем остальные признаки. Когда значение выбранного признака превышает все пороги по нему, дальнейший рост не меняет путь в дереве и прогноз в листе. При другом наборе остальных признаков лист может быть другим.</p></div></div></article>
+<article id="n54" class="c1" data-kind="условие" data-area="Статья" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n54">№ 054</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_margin/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Зазор SVM</h3><div class="minor">Статья · что определяет границу классов</div>
+ <blockquote>Произведение yf(x) положительно при правильном решении и отрицательно при ошибке.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>На гиперплоскости произведение равно нулю при любой истинной метке. Если классификатор возвращает один из классов при равенстве, его ответ может быть как верным, так и ошибочным.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Вне границы произведение yf(x) положительно при верном решении и отрицательно при ошибке. На границе оно равно нулю. Выбор класса в этом случае задают отдельно.</p></div></div></article>
+<article id="n55" class="c1" data-kind="условие" data-area="Статья" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n55">№ 055</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m7" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Кластеры и аномалии</h3><div class="minor">Статья · вопрос о пометке «шум» в DBSCAN</div>
+ <blockquote>Она означает только отсутствие подходящей плотной окрестности при выбранных настройках.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Собственная окрестность может быть недостаточно плотной и у граничной точки, отнесённой к кластеру. По этому признаку шум от границы не отличить.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При выбранных ε и m точка считается шумом, если она сама не основная и в пределах ε от неё нет ни одной основной точки. Если такая соседняя точка есть, объект может войти в кластер как граничная точка.</p></div></div></article>
+<article id="n56" class="c1" data-kind="условие" data-area="Связь" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n56">№ 056</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/cov~m11" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ковариация → Причинность и A/B-тесты</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Для одного признака оптимальный коэффициент равен Cov(Y,X)/Var(X).</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Для разности средних в общем случае нужны ковариация и дисперсия разностей. При неодинаковой связи X с Y в группах и разных размерах групп оптимум для отдельных пользователей может отличаться от оптимума для эффекта. Условие уже есть в статье о CUPED.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть Dᵧ и Dₓ — разности групповых средних по результату и исходному признаку. При Var(Dₓ) &gt; 0 дисперсия Dᵧ − θDₓ минимальна при θ = Cov(Dᵧ,Dₓ)/Var(Dₓ). Для независимых наблюдений с одинаковой в обеих группах ковариационной матрицей пары (X,Y) получаем θ = Cov(X,Y)/Var(X).</p></div></div></article>
+<article id="n57" class="c1" data-kind="условие" data-area="Статья" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n57">№ 057</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m5/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Линейные модели и SVM</h3><div class="minor">Статья · как метод опорных векторов выбирает границу</div>
+ <blockquote>При метках y = ±1 величина yz положительна для правильного ответа.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При z = 0 ответ зависит от правила разрешения равенства. При выборе класса +1 на границе и y = +1 прогноз верен, хотя yz = 0. Для расстояния требуется ненулевая нормаль.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При y = ±1 и z ≠ 0 знак произведения yz показывает, верен ли прогноз по знаку z. При z = 0 отступ равен нулю, а выбор класса определяется соглашением. Если w ≠ 0, величина yz/‖w‖ задаёт расстояние до границы со знаком относительно истинного класса.</p></div></div></article>
+<article id="n58" class="c1" data-kind="условие" data-area="Статья" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n58">№ 058</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_split/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Разбиение дерева</h3><div class="minor">Статья · чем хорош конкретный порог</div>
+ <blockquote>Разбиение выгодно, когда средние расходятся и обе группы достаточно велики.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У выведенного критерия нет порога размера группы. Два одиночных листа с ответами 0 и 10 уменьшают сумму квадратов на 50. Ограничение размера листа вводится отдельно.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для двух непустых групп выигрыш в сумме квадратов строго положителен тогда и только тогда, когда их средние различны. При фиксированном числе наблюдений и разности средних выигрыш больше у более равных по размеру групп. Минимальный размер листа можно ограничить дополнительно.</p></div></div></article>
+<article id="n59" class="c1" data-kind="условие" data-area="Связь" data-group="Машинное обучение" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n59">№ 059</a><span class="badge">Пропущенное условие</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_bias~ml_reg" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Смещение оценки → Регуляризация L2</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Штраф уменьшает веса.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>L2-регуляризация ограничивает общую норму вектора весов. При коррелированных признаках модуль отдельного коэффициента может даже вырасти. Например, при XᵀX/n с диагональю 2 и внедиагональными элементами 1 исходные веса (1, 0) при λ = 1 превращаются в (5/8, 1/8).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В линейной регрессии увеличение L2-штрафа уменьшает норму ненулевого вектора весов. При этом модули отдельных коэффициентов могут расти, если признаки коррелируют.</p></div></div></article>
+<article id="n60" class="c1" data-kind="условие" data-area="Связь" data-group="Нейросети и LLM" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n60">№ 060</a><span class="badge">Пропущенное условие</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/gd~m29" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Градиентный спуск → Память и параллелизм</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>При шаге 0,1 общий вес 3 должен стать 3 − 0,1 · 4 = 2,6 на обеих копиях.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Пример дан сразу после упоминания адаптивных методов. Усреднённый градиент 4 определяет такое обновление только для указанного правила спуска. В адаптивном оптимизаторе обновление зависит ещё и от накопленных моментов.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При обычном градиентном спуске без импульса с шагом 0,1 обе копии получат вес 3 − 0,1 · 4 = 2,6. В адаптивном методе для расчёта обновления нужно знать и состояние оптимизатора.</p></div></div></article>
+<article id="n61" class="c1" data-kind="условие" data-area="Статья" data-group="Нейросети и LLM" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n61">№ 061</a><span class="badge">Пропущенное условие</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/llm_mdp/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Марковский процесс принятия решений</h3><div class="minor">Статья · вводное определение</div>
+ <blockquote>Действие влияет и на ближайшую награду, и на то, в каком состоянии окажется система.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Для марковского процесса принятия решений достаточно задать совместный закон награды и следующего состояния при данном состоянии и действии. В примере статьи награда постоянна.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для каждой пары из состояния и допустимого действия модель задаёт совместное распределение ближайшей награды и следующего состояния.</p></div></div></article>
+<article id="n62" class="c1" data-kind="условие" data-area="Статья" data-group="Нейросети и LLM" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n62">№ 062</a><span class="badge">Пропущенное условие</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m35/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Обучение на траекториях</h3><div class="minor">Статья · что известно перед решением</div>
+ <blockquote>Если в обучающий вход включить результат действия, которое ещё только требуется предсказать, получится искусственно лёгкая задача</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При обучении на полной записи будущие ответы среды входят в тот же входной массив. Утечка возникает, когда предсказывающая позиция может их прочитать. Маска потерь сама по себе этого не предотвращает.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При прогнозе действия модели должны быть доступны только предшествующие наблюдения и решения. Всю траекторию можно подать за один проход, если причинная маска внимания закрывает доступ к будущим результатам.</p></div></div></article>
+<article id="n63" class="c1" data-kind="условие" data-area="Связь" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n63">№ 063</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m18~m44" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>ML-агент и проверка → Надёжность агента</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Многократные запуски на одних и тех же задачах образуют зависимые наблюдения.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При фиксированной задаче и независимых источниках случайности повторы могут быть независимы. При переносе на новые задачи общая сложность случайно выбранной задачи способна создавать зависимость.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Повторы одной задачи могут быть независимы условно при фиксированной задаче. Для переноса на новые задачи единицей повторной выборки служит задача со всеми её запусками.</p></div></div></article>
+<article id="n64" class="c1" data-kind="условие" data-area="Связь" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n64">№ 064</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/expect~m49" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Математическое ожидание → Командное обучение MARL</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Для награды из нулей и единиц её ожидание равно вероятности, что участники выбрали разные ленты.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В примере на том же ребре используются награды +2 и −1. Ожидаемая награда там 1,1 при вероятности разойтись 0,7. Для равенства нужен индикатор именно этого события.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Обозначим через p вероятность того, что роботы выберут разные ленты. Если за разные ленты дают 1, а за совпадение 0, средняя награда равна p. Если награды равны 2 и −1, средняя награда равна 2p − (1 − p).</p></div></div></article>
+<article id="n65" class="c1" data-kind="условие" data-area="Связь" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n65">№ 065</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m10~agents_drift" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Метрики и калибровка → Сдвиг состава данных</h3><div class="minor">Дополнительное ребро</div>
+ <blockquote>Общая доля ошибок меняется при смене состава потока, даже когда у модели одинаковое качество внутри каждой группы во времени.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В двух группах с одинаковой ошибкой 5 % любые доли дают общую ошибку 5 %. В примере на ребре доли влияют на результат, потому что групповые ошибки различаются.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Общая доля ошибок — взвешенное среднее ошибок по группам. Если уровни ошибок в группах различаются, изменение долей групп может изменить общий результат даже при неизменной ошибке в каждой группе.</p></div></div></article>
+<article id="n66" class="c1" data-kind="условие" data-area="Карточка" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n66">№ 066</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/agents_scope" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Минимальные полномочия</h3><div class="minor">Карточка, правило допуска</div>
+ <blockquote>Разрешить ⇔ действие ∈ права роли</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В статье разрешение роли ограничено ещё и поручением, правами пользователя и условиями сервиса. Даже если роль допускает запись, поручение может разрешать только чтение.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Разрешить запрос можно, только если роль, права пользователя, условия поручения и правила сервиса допускают операцию над этим объектом в данный момент.</p></div></div></article>
+<article id="n67" class="c1" data-kind="условие" data-area="Карточка" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n67">№ 067</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/poison" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Отравление данных</h3><div class="minor">Карточка, изменение постоянного прогноза</div>
+ <blockquote>Подмена одной метки на 6 сдвинет прогноз после повторного обучения до 3.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Выбор лучшего постоянного прогноза зависит от потери. Квадратичная даёт среднее 3, абсолютная оставляет медиану 2.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если минимизировать среднюю квадратичную ошибку, лучшим постоянным прогнозом будет среднее меток. После замены одной двойки на 6 оно равно (2 + 2 + 2 + 6)/4 = 3. При абсолютной ошибке оптимальна медиана, которая осталась равна 2.</p></div></div></article>
+<article id="n68" class="c1" data-kind="условие" data-area="Карточка" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n68">№ 068</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/agents_paired" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Парный бутстрэп</h3><div class="minor">Карточка, объяснение повторной выборки</div>
+ <blockquote>Выбирая один и тот же номер для обеих систем, мы сохраняем это свойство в каждой повторной выборке.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Фраза после утверждения о положительной ковариации обещает сохранить это свойство в каждой выборке. Если один индекс выпал n раз, обе оценки постоянны и выборочная ковариация нулевая.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Выбирая один индекс для обеих систем, мы сохраняем пары ответов. Ковариация в конкретной повторной выборке может отличаться от исходной.</p></div></div></article>
+<article id="n69" class="c1" data-kind="условие" data-area="Статья" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n69">№ 069</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/agents_paired/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Парный бутстрэп</h3><div class="minor">Статья · вывод стандартной ошибки среднего разностей</div>
+ <blockquote>Отношение точной бутстрэпной стандартной ошибки к s/√n равно √((n − 1)/n)</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В самой статье рассмотрены одинаковые разности. В этом случае s = 0, обе стандартные ошибки нулевые и их отношение не определено.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Точная бутстрэпная стандартная ошибка равна (s/√n)√((n − 1)/n). При s &gt; 0 отношение к обычной оценке составляет √((n − 1)/n).</p></div></div></article>
+<article id="n70" class="c1" data-kind="условие" data-area="Связь" data-group="Агенты и MARL" data-priority="2" data-track="m">
+ <div class="meta"><a class="num" href="#n70">№ 070</a><span class="badge">Пропущенное условие</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/env~agents_belief" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Среда RL → Частичная наблюдаемость</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Если два состояния дают одинаковое наблюдение, агенту нужно учитывать и другие свидетельства о скрытом состоянии.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Неоднозначность наблюдения не обязывает различать состояния. Если у них одно и то же оптимальное действие, различение может не дать выигрыша.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Дополнительные сведения могут улучшить решение, если за одним наблюдением скрываются состояния с разными оптимальными действиями.</p></div></div></article>
+<article id="n71" class="c1" data-kind="условие" data-area="Статья" data-group="Основы Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n71">№ 071</a><span class="badge">Пропущенное условие</span><span>Основы Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/read/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Ввод и вывод</h3><div class="minor">Статья · интерпретация</div>
+ <blockquote>StringIO из модуля io хранит текст в памяти и перемещает позицию при каждом чтении.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При исчерпанном потоке readline() возвращает пустую строку, а позиция не меняется. То же происходит при read(0).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>StringIO из модуля io хранит текст в памяти. При чтении позиция сдвигается на число прочитанных символов. Если читать уже нечего, позиция остаётся прежней.</p></div></div></article>
+<article id="n72" class="c1" data-kind="условие" data-area="Статья" data-group="Основы Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n72">№ 072</a><span class="badge">Пропущенное условие</span><span>Основы Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/bool/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Логические выражения</h3><div class="minor">Статья · формализация</div>
+ <blockquote>При положительном total правило можно записать и без деления как 4 * passed &gt;= 3 * total.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Математически преобразование верно. Однако код с делением даёт другой ответ, например при total = 10**17 и passed = 3 * total // 4 - 1. В CPython частное округляется до 0.75 и партия ошибочно проходит проверку.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для положительного total проверяйте порог точно по целым числам выражением 4 * passed &gt;= 3 * total. Деление через / даёт float, поэтому на очень больших счётчиках доля чуть ниже порога может округлиться до 0.75.</p></div></div></article>
+<article id="n73" class="c1" data-kind="условие" data-area="Статья" data-group="Основы Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n73">№ 073</a><span class="badge">Пропущенное условие</span><span>Основы Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/format/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Форматирование и f-строки</h3><div class="minor">Статья · формализация</div>
+ <blockquote>Для наших неотрицательных целых ширина w добавляет столько ведущих нулей, сколько недостаёт до w знаков.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Ширина сама по себе задаёт минимальный размер поля. Формат 3d дополняет 7 пробелами, только 03d даёт 007. Выше это различие указано верно, в правиле оно пропало.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В формате 03d ноль задаёт заполнение нулями, а 3 задаёт минимальную ширину поля. Если указать только 3d, слева появятся пробелы.</p></div></div></article>
+<article id="n74" class="c1" data-kind="условие" data-area="Статья" data-group="Коллекции и память" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n74">№ 074</a><span class="badge">Пропущенное условие</span><span>Коллекции и память</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/zip/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>enumerate и zip</h3><div class="minor">Статья · основания</div>
+ <blockquote>Сам источник при этом читается с начала.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Пример со свежими списками верен. Для уже начатого итератора параметр start меняет только нумерацию. Если у iter([8, 4]) уже взяли 8, то enumerate(it, 1) начнёт с (1, 4).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Параметр start задаёт только первый номер. Для списка новый обход начнётся с первого элемента, для уже начатого итератора — с текущей позиции.</p></div></div></article>
+<article id="n75" class="c1" data-kind="условие" data-area="Статья" data-group="Коллекции и память" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n75">№ 075</a><span class="badge">Пропущенное условие</span><span>Коллекции и память</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/text/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Строки и Unicode</h3><div class="minor">Статья · интерпретация</div>
+ <blockquote>В кодировке UTF-8 одной кодовой точке соответствует от одного до четырёх байтов.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В Python строка может содержать суррогатную кодовую точку. Вызов chr(0xD800).encode(&quot;utf-8&quot;) вызывает UnicodeEncodeError. Эти точки исключены из множества скалярных значений Unicode.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В UTF-8 каждое скалярное значение Unicode занимает от одного до четырёх байтов. Кодовые точки U+D800–U+DFFF зарезервированы для суррогатов, и стандартный кодировщик UTF-8 их отвергает.</p></div></div></article>
+<article id="n76" class="c1" data-kind="условие" data-area="Статья" data-group="Функции и объекты" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n76">№ 076</a><span class="badge">Пропущенное условие</span><span>Функции и объекты</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/typing/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Аннотации типов</h3><div class="minor">Статья · формализация</div>
+ <blockquote>Договоримся о конечном проходе по конечным числам и пропускам. При положительном количестве наблюдаемых значений возвращаем их среднее, иначе None.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Конечность входных значений не исключает переполнения их промежуточной суммы. Приведённая mean_score([1e308, 1e308]) возвращает inf, хотя среднее равно 1e308.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В примере считаем, что все числа и промежуточные суммы помещаются в диапазон float. Тогда при наличии наблюдений функция возвращает приближение среднего, а при их отсутствии — None.</p></div></div></article>
+<article id="n77" class="c1" data-kind="условие" data-area="Статья" data-group="Функции и объекты" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n77">№ 077</a><span class="badge">Пропущенное условие</span><span>Функции и объекты</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/dunder/7" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Специальные методы</h3><div class="minor">Статья · ограничения</div>
+ <blockquote>Запрос next требует отдельного объекта с состоянием прохода. Поэтому в методе нужен вызов iter.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>next требует итератор. Сам объект может быть итератором и возвращать self из __iter__. Можно также написать генераторный метод с yield. Отдельный итератор здесь нужен для независимых обходов окна.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Кортеж допускает обход, но у него нет __next__. В нашем окне return iter(self.values) создаёт независимый итератор при каждом обходе. У объекта, который сам реализует протокол итератора, __iter__ возвращает self.</p></div></div></article>
+<article id="n78" class="c1" data-kind="условие" data-area="Статья" data-group="Функции и объекты" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n78">№ 078</a><span class="badge">Пропущенное условие</span><span>Функции и объекты</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/higher/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Функции высших порядков и lambda</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Умножение величины ошибки на положительный коэффициент k увеличивает её модуль в k раз, а квадрат в k² раз.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При 0 &lt; k &lt; 1 модуль и квадрат ненулевой ошибки уменьшаются. При k = 1 они сохраняются.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При замене d на kd для k &gt; 0 модуль ошибки умножается на k, а квадрат ошибки — на k². При k &gt; 1 квадрат ненулевого отклонения растёт быстрее модуля.</p></div></div></article>
+<article id="n79" class="c1" data-kind="условие" data-area="Статья" data-group="Данные и практика" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n79">№ 079</a><span class="badge">Пропущенное условие</span><span>Данные и практика</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/http/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>HTTP, запросы и ответы</h3><div class="minor">Статья · основания</div>
+ <blockquote>При статусе 200 ожидаем JSON с единственным полем score.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Обычный json.loads сохраняет последнее значение повторённого имени. Поэтому parse_score принимает тело {&quot;score&quot;:2,&quot;score&quot;:0.5} и возвращает 0.5. Проверка набора ключей после разбора уже не видит повтор.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При статусе 200 ожидаем ровно одно поле score. Здесь мы проверяем только ключи полученного словаря. Чтобы отвергать повтор имени в самом JSON, проверяйте пары внутри object_pairs_hook до построения словаря.</p></div></div><div class="bottom"><a href="https://docs.python.org/3/library/json.html#repeated-names-within-an-object" target="_blank" rel="noopener noreferrer">Справка · docs.python.org ↗</a></div></article>
+<article id="n80" class="c1" data-kind="условие" data-area="Статья" data-group="Данные и практика" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n80">№ 080</a><span class="badge">Пропущенное условие</span><span>Данные и практика</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/http/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>HTTP, запросы и ответы</h3><div class="minor">Статья · формализация</div>
+ <blockquote>При 200 допускаем целое или вещественное число в [0, 1].</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Проверка действует на результат преобразования в float. В исходном JSON значение 1.00000000000000001 больше единицы, а в приведённой функции округляется до допустимого 1.0.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В примере границы проверяются после преобразования JSON-числа в int или float. Если важна точная десятичная граница, передайте parse_float=Decimal, разрешите типы int и Decimal и проверьте диапазон до преобразования во float.</p></div></div></article>
+<article id="n81" class="c1" data-kind="условие" data-area="Статья" data-group="Данные и практика" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n81">№ 081</a><span class="badge">Пропущенное условие</span><span>Данные и практика</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/missing/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Пропуски и очистка данных</h3><div class="minor">Статья · основания</div>
+ <blockquote>Допустим целые и вещественные неотрицательные конечные значения, а также None и NaN как признаки отсутствия.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Для чётного числа наблюдений возможна потеря конечности при расчёте медианы. В CPython 3.14 statistics.median([1e308, 1e308]) возвращает inf. Тогда пропуск заменяется запрещённой бесконечностью.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для примера предполагаем, что при чётном числе наблюдений сумма двух центральных значений помещается в диапазон вычислений. Перед заполнением проверим, что полученная медиана конечна.</p></div></div></article>
+<article id="n82" class="c1" data-kind="условие" data-area="Статья" data-group="Структуры данных" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n82">№ 082</a><span class="badge">Пропущенное условие</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/btree/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>B-деревья и страничные индексы</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>На глубине один минимум две вершины.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В начале примера всё дерево помещается в одну корневую страницу. На глубине один ещё нет вершин.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В непустом дереве высоты h = 0 корень содержит хотя бы один ключ. Если h ≥ 1, у корня не меньше двух детей.</p></div></div></article>
+<article id="n83" class="c1" data-kind="условие" data-area="Статья" data-group="Структуры данных" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n83">№ 083</a><span class="badge">Пропущенное условие</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/invariant/7" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Инварианты и корректность</h3><div class="minor">Статья · ограничения</div>
+ <blockquote>Одна лишь сохранность свойства гарантирует правильный ответ при условии выхода.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Даже у завершившегося цикла инвариант может оказаться слишком слабым. Например, границы 0 ≤ i ≤ n сохраняются при каждом i += 1, даже если сумму вообще не обновляют.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Чтобы доказать частичную корректность, нужно установить инвариант до первого шага, доказать его сохранение и вывести требуемый результат из инварианта и условия выхода. В нашем примере при выходе i = n, поэтому total = sum(a[:n]). Завершение доказывают отдельно.</p></div></div></article>
+<article id="n84" class="c1" data-kind="условие" data-area="Статья" data-group="Проектирование алгоритмов" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n84">№ 084</a><span class="badge">Пропущенное условие</span><span>Проектирование алгоритмов</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/memo/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Мемоизация</h3><div class="minor">Статья · интерпретация</div>
+ <blockquote>При последовательном запуске для n ≥ 2 тело выполняется n + 1 раз.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Последовательное выполнение само по себе этого не гарантирует. В примере второй вызов ways(4) возвращает ответ из кеша и исполняет тело ноль раз.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При первом вызове ways(n) с пустым кешем и n ≥ 2 тело функции выполняется n + 1 раз, по разу для каждого аргумента от 0 до n. При повторном запросе того же n обёртка вернёт готовый ответ.</p></div></div></article>
+<article id="n85" class="c1" data-kind="условие" data-area="Статья" data-group="Проектирование алгоритмов" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n85">№ 085</a><span class="badge">Пропущенное условие</span><span>Проектирование алгоритмов</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/lis/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Наибольшая возрастающая подпоследовательность</h3><div class="minor">Статья · интерпретация</div>
+ <blockquote>Итого O(n log(n + 1)) времени и O(n) памяти.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Оценка относится к алгоритму без промежуточного вывода. Код печатает весь tails после каждого числа. На возрастающем входе получается 1 + 2 + … + n выводимых элементов.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Без диагностической печати алгоритм занимает O(n log(n + 1)) времени и O(n) памяти при сравнении за постоянное время. На строго возрастающем входе print(tails) выводит суммарно n(n + 1)/2 элементов. Для расчёта одной длины эту строку можно убрать.</p></div></div></article>
+<article id="n86" class="c1" data-kind="условие" data-area="Статья" data-group="Графы и пути" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n86">№ 086</a><span class="badge">Пропущенное условие</span><span>Графы и пути</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/dijkstra/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Алгоритм Дейкстры</h3><div class="minor">Статья · сущность</div>
+ <blockquote>На каждом шаге одна из предварительных меток становится окончательной.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В приведённой реализации два извлечения из кучи отбрасывают устаревшие записи. В такие моменты ни одна новая метка не фиксируется.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Когда из очереди извлекают актуальную запись с наименьшим расстоянием, это расстояние становится окончательным для соответствующей вершины. Устаревшие записи пропускают.</p></div></div></article>
+<article id="n87" class="c1" data-kind="условие" data-area="Статья" data-group="ML на Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n87">№ 087</a><span class="badge">Пропущенное условие</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/autograd/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Вычислительный граф и автодифференцирование</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Сумма передаёт обоим слагаемым производную 1.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Единице равны локальные производные суммы по слагаемым. В обратном проходе каждое слагаемое получает также множитель от последующих операций. Здесь он равен 1, поскольку сумма завершает вычисление.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>У суммы s = a + b обе локальные производные равны 1. Поэтому к накопителям a и b прибавляем одно и то же значение ∂L/∂s. В нашем примере s = L, так что каждый получает 1.</p></div></div></article>
+<article id="n88" class="c1" data-kind="условие" data-area="Статья" data-group="ML на Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n88">№ 088</a><span class="badge">Пропущенное условие</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/logit/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Логиты, вероятности и классификация</h3><div class="minor">Статья · сущность</div>
+ <blockquote>Логит этой вероятности — натуральный логарифм отношения p к 1 − p.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Для p = 0 получаем логарифм нуля, а при p = 1 возникает деление на ноль. Оба исхода допустимы для вероятности, но не дают конечного логита.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При 0 &lt; p &lt; 1 логит равен ln(p/(1 − p)). При приближении p к нулю справа он стремится к −∞, а при приближении к единице слева — к +∞.</p></div></div></article>
+<article id="n89" class="c1" data-kind="условие" data-area="Статья" data-group="ML на Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n89">№ 089</a><span class="badge">Пропущенное условие</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/neural/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Нейросеть и обратное распространение</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>В точке излома выберем значение ноль.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Поскольку речь идёт о производной, фразу можно прочитать как равенство ReLU′(0) = 0. Левая и правая производные различны. В выводе про обратное распространение это уже разобрано правильно.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В нуле у ReLU нет двусторонней производной. Слева наклон равен 0, справа равен 1. В этом обратном проходе при нулевом входе используем множитель 0 по соглашению.</p></div></div><div class="bottom"><a href="https://docs.pytorch.org/docs/stable/notes/autograd.html#gradients-for-non-differentiable-functions" target="_blank" rel="noopener noreferrer">Справка · docs.pytorch.org ↗</a></div></article>
+<article id="n90" class="c1" data-kind="условие" data-area="Статья" data-group="Агенты на Python" data-priority="2" data-track="p">
+ <div class="meta"><a class="num" href="#n90">№ 090</a><span class="badge">Пропущенное условие</span><span>Агенты на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/vindex/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Поиск по векторам с FAISS</h3><div class="minor">Статья · сущность</div>
+ <blockquote>Векторный индекс хранит числовые представления объектов и по запросу возвращает k наиболее близких кандидатов вместе с оценками.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Так обещан точный результат для любого индекса. В IVF ближайший объект может лежать за пределами проверенных областей. При нехватке соседей часть позиций выдачи остаётся пустой.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>По запросу к индексу получаем до k кандидатов и их оценки. Точный поиск находит ближайших во всём индексе по выбранной мере. Приближённый поиск может пропустить часть этих соседей.</p></div></div><div class="bottom"><a href="https://faiss.ai/cpp_api/struct/structfaiss_1_1IndexIVF" target="_blank" rel="noopener noreferrer">Справка · faiss.ai ↗</a></div></article>
+<article id="n91" class="c2" data-kind="термин" data-area="Статья" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n91">№ 091</a><span class="badge">Термин или обозначение</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/regular" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Регуляризация и ранняя остановка</h3><div class="minor">Статья · самопроверка</div>
+ <blockquote>В этом примере минимум совпал с проверочной целью.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В ответе сравниваются разные величины. В роли целевого значения выступает время 2, а минимальное значение (w − 3)² + 0,5w² равно 3.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При w = 2 прогноз для x = 1 равен 2 и совпадает с проверочным ответом. Проверочная ошибка равна нулю, а обучающая цель со штрафом равна 3.</p></div></div></article>
+<article id="n92" class="c2" data-kind="термин" data-area="Карточка" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n92">№ 092</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_determinant" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Определитель</h3><div class="minor">Карточка, вывод формулы для двух столбцов</div>
+ <blockquote>раскроем площадь по линейности в каждой стороне</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Обычная площадь неотрицательна и не меняется при смене знака одного столбца. Линейна по каждому столбцу ориентированная площадь.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Выразим оба столбца через базисные векторы и воспользуемся линейностью ориентированной площади по каждому столбцу.</p></div></div></article>
+<article id="n93" class="c2" data-kind="термин" data-area="Связь" data-group="Основания" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n93">№ 093</a><span class="badge">Термин или обозначение</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/compose~calc_inverse" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Композиция функций → Обратная функция</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>перевод из градусов Цельсия в Фаренгейты</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Градус Фаренгейта — единица измерения. В названии единицы фамилия стоит в родительном падеже.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Проверь, что перевод температуры из градусов Цельсия в градусы Фаренгейта обратим.</p></div></div></article>
+<article id="n94" class="c2" data-kind="термин" data-area="Карточка" data-group="Основания" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n94">№ 094</a><span class="badge">Термин или обозначение</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/calc_log" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Логарифм</h3><div class="minor">Карточка, пример с вероятностями</div>
+ <blockquote>Вероятность двух независимых исходов с вероятностями 0,1 и 0,01 равна 0,001.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Два разных элементарных исхода одного испытания несовместны. Для произведения вероятностей нужны независимые события и явное указание на их пересечение.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если события A и B независимы, P(A) = 0,1 и P(B) = 0,01, то вероятность их совместного наступления равна P(A ∩ B) = 0,1 · 0,01 = 0,001.</p></div></div></article>
+<article id="n95" class="c2" data-kind="термин" data-area="Связь" data-group="Основания" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n95">№ 095</a><span class="badge">Термин или обозначение</span><span>Основания</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/logic~calc_quant" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Логика → Кванторы</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Высказывание P(x) превращается в проверяемое утверждение о целой области, когда указано, для каких x оно должно выполняться.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>При свободной переменной P(x) обозначает предикат. Чтобы получить высказывание с определённым истинностным значением, переменную связывают квантором или подставляют значение. Квантор сам по себе не даёт алгоритма проверки.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть x — единственная свободная переменная в формуле P(x). Квантор связывает её, и выражения ∀x P(x) и ∃x P(x) становятся высказываниями о заданной области.</p></div></div></article>
+<article id="n96" class="c2" data-kind="термин" data-area="Связь" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n96">№ 096</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/affine~simplex" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Аффинная комбинация → Вероятностный симплекс</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>неотрицательность отсекает в ней конечный симплекс</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Конечно число вершин, но при k ≥ 2 в симплексе бесконечно много распределений. Например, при k = 2 все точки (t, 1 − t) для t ∈ [0,1] допустимы.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В гиперплоскости Σᵢpᵢ = 1 ограничения pᵢ ≥ 0 выделяют ограниченный симплекс с k вершинами.</p></div></div></article>
+<article id="n97" class="c2" data-kind="термин" data-area="Связь" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n97">№ 097</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/linmap~algebra_dual" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Линейное отображение → Линейный функционал и двойственное пространство</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Оценка многочлена в точке 3 задаёт функционал</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Здесь вычисляют точное значение многочлена. Слово «оценка» может означать приближение или границу величины.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Вычисление значения многочлена в точке 3 задаёт линейный функционал ℓ(a + bt) = a + 3b.</p></div></div></article>
+<article id="n98" class="c2" data-kind="термин" data-area="Статья" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n98">№ 098</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_cs/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Неравенство Коши — Буняковского</h3><div class="minor">Статья · условия задачи об ошибках измерения</div>
+ <blockquote>Будем считать веса w и ошибки e вещественными векторами одинаковой длины.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В разделе о неравенстве Коши — Буняковского длина означает норму. Для произведения требуется одинаковое число компонент. У приведённых далее векторов (3, 8) и (0,6, 0,4) нормы различны.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть w и e — вещественные векторы с одинаковым числом компонент. Каждому каналу i соответствуют вес wᵢ и ошибка eᵢ.</p></div></div></article>
+<article id="n99" class="c2" data-kind="термин" data-area="Статья" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n99">№ 099</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proj" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Ортогональная проекция</h3><div class="minor">Статья · самопроверка, ортогональность в регрессии</div>
+ <blockquote>Почему в линейной регрессии ошибки ортогональны признакам?</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В модели y = Xβ + ε случайные ошибки ε обычно неизвестны. Нормальные уравнения обеспечивают ортогональность вычисленных остатков y − Xβ̂ столбцам X в обычном МНК.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Почему в обычном методе наименьших квадратов вектор остатков y − Xβ̂ ортогонален каждому столбцу матрицы признаков X?</p></div></div></article>
+<article id="n100" class="c2" data-kind="термин" data-area="Связь" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n100">№ 100</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/rank~svd" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Ранг → Сингулярное разложение</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Нулевые входные направления составляют ядро.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Направление задаёт ненулевой вектор. Ядро состоит из входов с нулевым образом. У широкой матрицы оно может быть ненулевым даже при положительности всех min(m,n) сингулярных чисел, как у строки [1 0].</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Ядро A — линейная оболочка тех правых сингулярных векторов полного разложения, которые A переводит в нуль. У матрицы с n столбцами и рангом r таких векторов n − r.</p></div></div></article>
+<article id="n101" class="c2" data-kind="термин" data-area="Статья" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n101">№ 101</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/dot/7" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Скалярное произведение</h3><div class="minor">Статья · ограничения, закон параллелограмма</div>
+ <blockquote>удвоенная сумма квадратов сторон равна 4</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>У квадрата четыре стороны. Если сложить квадраты длин всех сторон и удвоить сумму, получится 8. По закону параллелограмма удваивают вклад двух смежных сторон. Вычисление в тексте верное, нужно уточнить выбор сторон.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Сумма квадратов длин диагоналей равна 8, тогда как удвоенная сумма квадратов длин двух смежных сторон равна 2 · (1² + 1²) = 4.</p></div></div></article>
+<article id="n102" class="c2" data-kind="термин" data-area="Связь" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n102">№ 102</a><span class="badge">Термин или обозначение</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/func~fnspace" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Функция → Пространство функций</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Это одна координата новой функции.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Значение функции в точке определено без выбора базиса. В пространстве многочленов с базисом (1,t,t²) координаты t² − 2t равны (0,−2,1), и 3 среди них нет.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Это значение новой функции при t = 3. На конечной области его можно считать одной из координат в базисе индикаторов отдельных точек.</p></div></div></article>
+<article id="n103" class="c2" data-kind="термин" data-area="Связь" data-group="Матанализ" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n103">№ 103</a><span class="badge">Термин или обозначение</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/vector~partial" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Вектор → Частная производная</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Вторая частная производная первого порядка равна 6.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Слово «вторая» обычно указывает на порядок производной, здесь оно обозначает номер координаты.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Частная производная по второй координате равна ∂f/∂y(1,3,2) = 6.</p></div></div></article>
+<article id="n104" class="c2" data-kind="термин" data-area="Статья" data-group="Матанализ" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n104">№ 104</a><span class="badge">Термин или обозначение</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/calc_ode/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Обыкновенное дифференциальное уравнение</h3><div class="minor">Статья · условия примера с незатухающими колебаниями</div>
+ <blockquote>Рассмотрим незатухающие колебания с единичной частотой.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Для системы q′ = p, p′ = −q период равен 2π. Единице равна угловая частота. Обычная частота равна 1/(2π).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Рассмотрим незатухающие колебания с угловой частотой ω = 1. За 2π единиц времени система совершает одно полное колебание.</p></div></div></article>
+<article id="n105" class="c2" data-kind="термин" data-area="Связь" data-group="Матанализ" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n105">№ 105</a><span class="badge">Термин или обозначение</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/derivative~calc_numdiff" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Производная → Конечные разности</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>У x² при x = 3 правая разность с шагом 0,1 даёт 6,1.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В начале главы разность определена как f(x + h) − f(x). Она равна 0,61. Значение 6,1 получается после деления на h.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для f(x) = x² при x = 3 и h = 0,1 прямая разность равна 0,61, а правое разностное отношение равно 0,61/0,1 = 6,1. Центральное разностное отношение равно (3,1² − 2,9²)/0,2 = 6.</p></div></div></article>
+<article id="n106" class="c2" data-kind="термин" data-area="Карточка" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n106">№ 106</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/binomial" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Биномиальный закон</h3><div class="minor">Карточка</div>
+ <blockquote>При независимых испытаниях с шансами 0,1 и 0,9 вероятность двух успехов равна 0,09.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В статье о Байесе шанс определяется как отношение p/(1 − p). В вычисление 0,1 · 0,9 здесь входят вероятности.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если два испытания независимы и вероятности успеха равны 0,1 и 0,9, то вероятность двух успехов равна 0,09.</p></div></div></article>
+<article id="n107" class="c2" data-kind="термин" data-area="Статья" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n107">№ 107</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/binomial/8" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Биномиальный закон</h3><div class="minor">Статья · численная проверка границы при нуле сбоев</div>
+ <blockquote>Функция expm1 точно вычисляет разность экспоненты и единицы при малом аргументе.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Даже при малом ненулевом аргументе результат может округляться. Назначение expm1 — избежать потери значащих цифр при вычитании близких чисел.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При малом x функция expm1(x) вычисляет eˣ − 1 с высокой относительной точностью. Если сначала округлить eˣ, а потом вычесть единицу, можно потерять значащие цифры.</p></div></div></article>
+<article id="n108" class="c2" data-kind="термин" data-area="Связь" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n108">№ 108</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_gramian~covmat" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Матрица Грама → Ковариационная матрица</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>После центрирования столбцов выборочная ковариационная матрица есть XᵀX/(n−1) для n &gt; 1.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В примере для двух строк используется деление на 2, поскольку описан полный равновероятный закон. Исправленная оценка по выборке размера два делится на 1. Без пояснения смены модели два расчёта выглядят противоречиво.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для n &gt; 1 независимых наблюдений одного закона с конечными вторыми моментами несмещённая оценка ковариационной матрицы равна XᵀX/(n − 1), где столбцы X центрированы. Если строки описывают все n равновероятных исходов, точная ковариационная матрица равна XᵀX/n.</p></div></div></article>
+<article id="n109" class="c2" data-kind="термин" data-area="Связь" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n109">№ 109</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/matrix~prob_transition" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Матрица отображения → Матрица переходов</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Это шанс возврата через два шага.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Элемент (P²)₁₁ включает путь 1 → 1 → 1, где возврат уже произошёл на первом шаге. Вероятность первого возврата ровно на втором шаге равна 0,3 · 0,2 = 0,06.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При старте в состоянии 1 вероятность находиться в нём через два шага равна 0,55. Из неё 0,49 приходится на путь 1 → 1 → 1 и 0,06 на первый возврат в момент 2 по пути 1 → 2 → 1.</p></div></div></article>
+<article id="n110" class="c2" data-kind="термин" data-area="Статья" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n110">№ 110</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_iid/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Независимая одинаково распределённая выборка</h3><div class="minor">Статья · вывод обменности и вероятности рекорда</div>
+ <blockquote>поскольку закон каждого множителя по-прежнему μ.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Множители μ(Bᵢ) в предшествующем произведении — числа. Закон μ относится к наблюдениям.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>После перестановки наблюдения по-прежнему независимы, и каждое из них имеет закон μ. Для тех же множеств B₁, …, Bₙ совместная вероятность снова равна произведению μ(B₁) · … · μ(Bₙ).</p></div></div></article>
+<article id="n111" class="c2" data-kind="термин" data-area="Статья" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n111">№ 111</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/chebyshev/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Неравенство Чебышёва</h3><div class="minor">Статья · можно ли улучшить эту оценку для всех распределений</div>
+ <blockquote>Вне события отклонение равно нулю, внутри квадрат отклонения точно равен порогу.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Порог t для модуля отклонения в примере равен 3. Квадрат отклонения на событии равен 9.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Вне события отклонение равно нулю. На самом событии |X − μ| = t = 3, поэтому (X − μ)² = t² = 9. Именно это даёт равенство в оценке.</p></div></div></article>
+<article id="n112" class="c2" data-kind="термин" data-area="Карточка" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n112">№ 112</a><span class="badge">Термин или обозначение</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/l2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Пространство L²</h3><div class="minor">Карточка</div>
+ <blockquote>скалярное произведение двух столбцов равно обычному произведению, делённому на 12.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Обычное матричное произведение двух столбцов размера 12 × 1 не определено. Требуется сумма попарных произведений.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для 12 равновероятных карточек скалярное произведение в L² равно сумме произведений значений на каждой карточке, делённой на 12. В матричной записи это UᵀV/12.</p></div></div></article>
+<article id="n113" class="c2" data-kind="термин" data-area="Карточка" data-group="Статистика и информация" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n113">№ 113</a><span class="badge">Термин или обозначение</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_multi" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Множественные проверки</h3><div class="minor">Карточка, пример с двадцатью проверками</div>
+ <blockquote>При двадцати независимых истинных нулевых гипотезах и точном уровне 5 %</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В частотной постановке истинность каждой гипотезы фиксирована. Независимость нужна для событий ложного отклонения. Кроме того, 64 % получаются до применения поправки, тогда как строкой выше уже указан порог с поправкой.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Рассмотрим сначала двадцать проверок без поправки. Пусть все нулевые гипотезы верны, решения тестов независимы и каждый тест ошибочно отклоняет свою гипотезу с вероятностью 5 %. Тогда вероятность хотя бы одной ошибки равна 1 − 0,95²⁰ ≈ 64 %.</p></div></div></article>
+<article id="n114" class="c2" data-kind="термин" data-area="Статья" data-group="Статистика и информация" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n114">№ 114</a><span class="badge">Термин или обозначение</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_multi/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Множественные проверки</h3><div class="minor">Статья · скорректированные p-значения в процедуре Холма</div>
+ <blockquote>минимальный общий уровень, при котором решение дойдёт до неё</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Дойти до позиции i и отклонить гипотезу на этой позиции — разные события. При двух p-значениях 0,01 и 0,20 и уровне 0,05 процедура доходит до второй позиции, но сохраняет вторую гипотезу.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Скорректированное p-значение для позиции i равно наименьшему уровню α, при котором процедура Холма отклонит гипотезу на этой позиции. Для этого порог должны пройти все проверки с первой по i-ю включительно.</p></div></div></article>
+<article id="n115" class="c2" data-kind="термин" data-area="Статья" data-group="Статистика и информация" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n115">№ 115</a><span class="badge">Термин или обозначение</span><span>Статистика и информация</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/forecast/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Три класса прогнозов</h3><div class="minor">Статья · вывод разложения риска по трём направлениям</div>
+ <blockquote>коэффициент каждого направления получается независимо от других делением проекции на квадрат длины.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Проекция — вектор либо его ориентированная длина. В числителе нужна величина ⟨m,h⟩. Например, при m = h коэффициент равен 1, но длина проекции, делённая на квадрат длины h, даёт 1/√2.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Для любого из трёх направлений v коэффициент равен ⟨m,v⟩/⟨v,v⟩. Сама ортогональная проекция получается умножением этого коэффициента на v.</p></div></div></article>
+<article id="n116" class="c2" data-kind="термин" data-area="Статья" data-group="Машинное обучение" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n116">№ 116</a><span class="badge">Термин или обозначение</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ml_boost/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Градиентный бустинг</h3><div class="minor">Статья · заголовок раздела о квадратичной потере</div>
+ <blockquote>Когда производная совпадает с обычной ошибкой</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В выводе ниже остаток определён как y − F. Производная по прогнозу равна F − y. Заголовок пропускает знак и противоречит объяснению.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Когда отрицательная производная по прогнозу совпадает с остатком</p></div></div></article>
+<article id="n117" class="c2" data-kind="термин" data-area="Связь" data-group="Машинное обучение" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n117">№ 117</a><span class="badge">Термин или обозначение</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/condmean~m10" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Условное ожидание → Метрики и калибровка</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Из ста прогнозов 0,7 сбылись 55. Условное среднее в этой группе равно 0,55.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>По конечной выборке наблюдали частоту. Истинное значение E[Y ∣ P = 0,7] в этом опыте неизвестно. В соседней фразе используется именно условное математическое ожидание.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Среди ста объектов с прогнозом 0,7 событие произошло 55 раз. Выборочная доля 0,55 оценивает условное среднее. Наблюдаемый разрыв составляет 15 процентных пунктов. Часть расхождения может объясняться случайным разбросом.</p></div></div></article>
+<article id="n118" class="c2" data-kind="термин" data-area="Связь" data-group="Нейросети и LLM" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n118">№ 118</a><span class="badge">Термин или обозначение</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/algebra_cs~m36" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Неравенство Коши — Буняковского → Поиск и переранжирование</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>увеличение длины второго документа здесь не улучшит балл</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Из вычисления следует инвариантность косинуса к положительному масштабированию вектора. Добавление текста в документ может изменить и направление вектора.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если умножить вектор второго документа на любое положительное число, его длина изменится, а косинус останется равен 1.</p></div></div></article>
+<article id="n119" class="c2" data-kind="термин" data-area="Карточка" data-group="Нейросети и LLM" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n119">№ 119</a><span class="badge">Термин или обозначение</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/llm_policy" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Политика агента</h3><div class="minor">Карточка, определение</div>
+ <blockquote>Для марковской политики достаточно текущего состояния.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В задаче с конечным горизонтом марковская политика πₜ(a | s) может выбирать разные действия в одном состоянии на разных шагах. В статье условие без индекса t дано для стационарной политики.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В каждый момент марковской политике достаточно текущего состояния и номера шага. Стационарная марковская политика использует одно и то же правило на всех шагах.</p></div></div></article>
+<article id="n120" class="c2" data-kind="термин" data-area="Статья" data-group="Агенты и MARL" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n120">№ 120</a><span class="badge">Термин или обозначение</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/coord/8" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Координация</h3><div class="minor">Статья · пример с расписанием</div>
+ <blockquote>десять равновесных смен</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>По коду сменам приписан одинаковый вес. Равновесие стратегий в примере не рассматривается.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>десять смен с одинаковым весом</p></div></div></article>
+<article id="n121" class="c2" data-kind="термин" data-area="Карточка" data-group="Агенты и MARL" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n121">№ 121</a><span class="badge">Термин или обозначение</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m42" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Промпты и схемы</h3><div class="minor">Карточка, определение промпта</div>
+ <blockquote>Промпт описывает задачу и показывает примеры.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Примеры не обязательны. Инструкция без демонстраций тоже служит промптом.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Промпт задаёт вход для модели. Он может включать описание задачи, исходные данные и примеры желаемых ответов.</p></div></div></article>
+<article id="n122" class="c2" data-kind="термин" data-area="Карточка" data-group="Агенты и MARL" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n122">№ 122</a><span class="badge">Термин или обозначение</span><span>Агенты и MARL</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/agents_ctde" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Централизованное обучение CTDE</h3><div class="minor">Карточка · название темы</div>
+ <blockquote>Централизованное обучение CTDE</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В названии теряется вторая половина CTDE. Модель может обучаться централизованно и требовать центрального управления при работе.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Централизованное обучение с децентрализованным исполнением (CTDE)</p></div></div></article>
+<article id="n123" class="c2" data-kind="термин" data-area="Статья" data-group="Основы Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n123">№ 123</a><span class="badge">Термин или обозначение</span><span>Основы Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/types/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Типы и преобразования</h3><div class="minor">Статья · основания</div>
+ <blockquote>Эти функции встроены в Python.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Речь об int и str. Их можно вызывать, но сами они являются типами. Это важно для понимания предыдущего определения типа и примера с type(raw).</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>int и str — встроенные типы Python. Вызов int(&quot;07&quot;) создаёт целое число по записи, а str(7) даёт строковое представление числа.</p></div></div></article>
+<article id="n124" class="c2" data-kind="термин" data-area="Связь" data-group="Функции и объекты" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n124">№ 124</a><span class="badge">Термин или обозначение</span><span>Функции и объекты</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/args~decorator" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Аргументы и параметры → Декораторы</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Распаковка аргументов позволяет передать произвольный набор параметров исходной функции.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Параметры объявляют в определении функции. Вызов передаёт аргументы. Распаковка не отменяет проверку совместимости с сигнатурой.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>С помощью *args и **kwargs обёртка передаёт исходной функции позиционные и именованные аргументы. Их состав должен соответствовать сигнатуре этой функции.</p></div></div></article>
+<article id="n125" class="c2" data-kind="термин" data-area="Статья" data-group="Функции и объекты" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n125">№ 125</a><span class="badge">Термин или обозначение</span><span>Функции и объекты</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/scope/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Области видимости</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>У local_passes на пути раньше встретится параметр experiment.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>experiment — имя функции. Имя её параметра, которое замыкает local_passes, — limit. Та же двусмысленность есть в ответе для самопроверки.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В local_passes поиск имени limit сначала находит параметр limit окружающей функции experiment. Удаление одноимённой переменной из модуля эту привязку не меняет.</p></div></div></article>
+<article id="n126" class="c2" data-kind="термин" data-area="Связь" data-group="Структуры данных" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n126">№ 126</a><span class="badge">Термин или обозначение</span><span>Структуры данных</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/csr~inverted" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Разреженные матрицы CSR → Инвертированный индекс</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Чтобы найти все документы со столбцом 18, можно заранее хранить для 18 список непустых строк.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Строка может быть непустой за счёт других терминов. У всех строк матрицы одной ширины есть столбец 18, но значение в нём может быть нулевым.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если в матрице частот термин 18 соответствует столбцу 18, запишем в его список только номера строк d, для которых A[d, 18] &gt; 0. Так сразу получим документы, где встречается этот термин.</p></div></div></article>
+<article id="n127" class="c2" data-kind="термин" data-area="Статья" data-group="Поиск и сортировка" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n127">№ 127</a><span class="badge">Термин или обозначение</span><span>Поиск и сортировка</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/kmp/2" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Поиск подстроки и префикс-функция</h3><div class="minor">Статья · основания</div>
+ <blockquote>Значение π[i] равно длине самого длинного собственного префикса, который одновременно служит суффиксом части образца от начала до i включительно.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Неясно, относительно какой строки префикс собственный. Для образца «abab» строка «ab» — собственный префикс всего образца, но не самой себя. По первой трактовке получилось бы π[1] = 2 вместо 0.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Обозначим через s часть образца от начала до позиции i включительно. Значение π[i] — длина самого длинного собственного префикса строки s, который одновременно является её суффиксом. Если совпадает только пустая строка, π[i] = 0.</p></div></div></article>
+<article id="n128" class="c2" data-kind="термин" data-area="Статья" data-group="Модель объектов и ООП" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n128">№ 128</a><span class="badge">Термин или обозначение</span><span>Модель объектов и ООП</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/descriptor/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Дескрипторы и поиск атрибутов</h3><div class="minor">Статья · формализация</div>
+ <blockquote>дескриптор только для чтения с одним __get__</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Дескриптор с одним __get__ допускает затенение атрибутом экземпляра, если у того есть словарь. Для запрета записи нужен дескриптор данных, например property без сеттера.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если записи в словаре экземпляра нет, Python обращается к дескриптору без данных (non-data descriptor) с одним __get__ либо к обычному значению класса. Такой дескриптор можно затенить записью в словаре экземпляра. У property без сеттера присваивание вызывает AttributeError.</p></div></div><div class="bottom"><a href="https://docs.python.org/3/howto/descriptor.html#descriptor-protocol" target="_blank" rel="noopener noreferrer">Справка · docs.python.org ↗</a></div></article>
+<article id="n129" class="c2" data-kind="термин" data-area="Связь" data-group="Модель объектов и ООП" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n129">№ 129</a><span class="badge">Термин или обозначение</span><span>Модель объектов и ООП</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/poly~generic" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Полиморфизм и подстановка → Обобщённые типы и вариантность</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>источник только для чтения Score можно передать получателю Event.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Функция, ожидающая Event, принимает само событие. Ковариантность здесь относится к подстановке одного источника вместо другого.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если Score — подтип Event, функцию, ожидающую Source[Event], можно вызвать с Source[Score]. Вызов read() вернёт Score, который подходит как Event.</p></div></div></article>
+<article id="n130" class="c2" data-kind="термин" data-area="Статья" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n130">№ 130</a><span class="badge">Термин или обозначение</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/monitor/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Дрейф данных и мониторинг модели</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Сумма модулей считает перемещённую долю дважды.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Гистограммы описывают два распределения. По ним нельзя узнать, сколько конкретных объектов перешло из группы в группу. При обмене равного числа объектов доли могут остаться прежними.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Сумма положительных изменений долей равна модулю суммы отрицательных. Сумма модулей учитывает обе величины, поэтому деление на два даёт общий прирост по тем группам, где доля выросла.</p></div></div></article>
+<article id="n131" class="c2" data-kind="термин" data-area="Статья" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n131">№ 131</a><span class="badge">Термин или обозначение</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/neural/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Нейросеть и обратное распространение</h3><div class="minor">Статья · формализация</div>
+ <blockquote>Тогда градиент V равен HᵀG, градиент c равен сумме G.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>V и c обозначают параметры, а дифференцируют скалярную функцию потерь. Выражение «градиент V» не указывает, что именно меняется и по какой переменной.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Обозначим средний квадрат ошибки через L. При G = 2(P − y)/n градиент L по весам V равен HᵀG. Производная L по общему смещению c равна сумме элементов G. Для передачи градиента через ReLU вычисляем D = (GVᵀ) ⊙ 1[Z &gt; 0]. Тогда ∇_W L = XᵀD, а для каждого bⱼ складываем Dᵢⱼ по всем примерам i.</p></div></div></article>
+<article id="n132" class="c2" data-kind="термин" data-area="Статья" data-group="Агенты на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n132">№ 132</a><span class="badge">Термин или обозначение</span><span>Агенты на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/trace/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Оценка агента и трассы OpenTelemetry</h3><div class="minor">Статья · сущность</div>
+ <blockquote>Эти данные дают наблюдаемую последовательность действий агента.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Параллельные операции могут перекрываться. Связь между родительским и дочерним интервалами не задаёт полного порядка всех действий. В разделе об интерпретации это ограничение есть.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>По интервалам восстанавливаем наблюдаемую часть выполнения запроса. Родительские связи показывают вложенность операций, а временные отметки помогают увидеть, какие операции шли параллельно.</p></div></div><div class="bottom"><a href="https://opentelemetry.io/docs/specs/otel/overview/" target="_blank" rel="noopener noreferrer">Справка · opentelemetry.io ↗</a></div></article>
+<article id="n133" class="c2" data-kind="термин" data-area="Вывод" data-group="Выводы и лаборатория" data-priority="3" data-track="f">
+ <div class="meta"><a class="num" href="#n133">№ 133</a><span class="badge">Термин или обозначение</span><span>Выводы и лаборатория</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proof/mse/0/0/base" target="_blank" rel="noopener noreferrer">Открыть вывод ↗</a></div>
+ <h3>Градиент средней квадратичной ошибки</h3><div class="minor">Вывод · граница применимости</div>
+ <blockquote>Если взять половину средней ошибки, множитель 2 исчезнет.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Средняя ошибка и средний квадрат ошибки задают разные функции. Остатки −1 и 1 дают среднюю ошибку 0 и средний квадрат 1. Сокращение двойки связано с производной квадрата.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если взять половину среднего квадрата ошибки, L(w) = ‖Xw − y‖²/(2n), множитель 2 от дифференцирования квадрата сократится. Получим ∇L(w) = Xᵀ(Xw − y)/n.</p></div></div></article>
+<article id="n134" class="c2" data-kind="термин" data-area="Вывод" data-group="Выводы и лаборатория" data-priority="3" data-track="f">
+ <div class="meta"><a class="num" href="#n134">№ 134</a><span class="badge">Термин или обозначение</span><span>Выводы и лаборатория</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proof/feature/0/0/base" target="_blank" rel="noopener noreferrer">Открыть вывод ↗</a></div>
+ <h3>Как найти направление признака и изменить одну проекцию</h3><div class="minor">Вывод · граница применимости</div>
+ <blockquote>На выбранных данных разность средних максимальна вдоль u.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Вектор Δ = μ_A − μ_B фиксирован. Максимизируется разность средних проекций при ограничении длины направления. При Δ = 0 выбрать u по этой формуле нельзя.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если Δ ≠ 0, то среди единичных направлений v разность средних проекций Δ · v максимальна при v = u = Δ/‖Δ‖. Если средние совпадают, разность проекций равна нулю при любом v.</p></div></div></article>
+<article id="n135" class="c2" data-kind="термин" data-area="Лаборатория" data-group="Выводы и лаборатория" data-priority="3" data-track="f">
+ <div class="meta"><a class="num" href="#n135">№ 135</a><span class="badge">Термин или обозначение</span><span>Выводы и лаборатория</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/proof/fidelity/0/0/probe" target="_blank" rel="noopener noreferrer">Открыть опыт ↗</a></div>
+ <h3>Как проверить набор рёбер вычислительного графа</h3><div class="minor">Лаборатория, «Весь набор»</div>
+ <blockquote>Насколько близок прогноз?</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Код сравнивает разности логитов выбранной пары. Логиты (3, 2, 0) и (3, 2, 5) дают одинаковую разность для первых двух токенов, хотя побеждают разные токены. Заголовок и подпись «Ошибка в логитах» обещают более широкое сравнение.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Насколько точно набор рёбер воспроизводит разность двух логитов? Абсолютная ошибка для выбранной пары равна |M_E − M_S|. При нулевой ошибке остальные логиты и лидер всё ещё могут различаться.</p></div></div></article>
+<article id="n136" class="c3" data-kind="редактура" data-area="Статья" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n136">№ 136</a><span class="badge">Редактура</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/regular/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Регуляризация и ранняя остановка</h3><div class="minor">Статья · пошаговый разбор</div>
+ <blockquote>При размере шага 0,25 первый коэффициент равен 1,5, второй 2,1.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Модель содержит один коэффициент w. Цифрами пронумерованы шаги обучения.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При размере шага 0,25 получаем w₁ = 1,5 после первого шага и w₂ = 2,1 после второго.</p></div></div></article>
+<article id="n137" class="c3" data-kind="редактура" data-area="Карточка" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n137">№ 137</a><span class="badge">Редактура</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/lln" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Закон больших чисел</h3><div class="minor">Карточка</div>
+ <blockquote>Закон говорит, что вероятность такой отметки убывает к нулю в пределе.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Сходимость не предполагает монотонности. У честной монеты вероятность отклонения доли орлов от 1/2 больше чем на 0,1 равна 1/2 при двух бросках и 1 при трёх.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При росте n вероятность выхода за полосу стремится к нулю, хотя на отдельных шагах она может увеличиваться.</p></div></div></article>
+<article id="n138" class="c3" data-kind="редактура" data-area="Статья" data-group="Линейная алгебра" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n138">№ 138</a><span class="badge">Редактура</span><span>Линейная алгебра</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/ranknull/3" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Ранг и дефект</h3><div class="minor">Статья · как теорема объясняет свободные переменные</div>
+ <blockquote>однозначность восстановления достижимых выходов одновременно гарантирует достижимость любого выхода</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Нулевое ядро обеспечивает однозначное восстановление входа по достижимому выходу. Фраза меняет местами объекты обратной задачи.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Поэтому для квадратной матрицы возможность однозначно восстановить вход по каждому достижимому выходу гарантирует, что достижим любой выход.</p></div></div></article>
+<article id="n139" class="c3" data-kind="редактура" data-area="Связь" data-group="Матанализ" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n139">№ 139</a><span class="badge">Редактура</span><span>Матанализ</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/sequence~step" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Последовательность → Шаг и сходимость</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>Её ненулевое начальное значение стремится к нулю ровно при модуле множителя меньше единицы.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Начальное значение фиксировано. С ростом номера изменяются члены последовательности.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При a₀ ≠ 0 члены последовательности aₖ = a₀qᵏ стремятся к нулю тогда и только тогда, когда |q| &lt; 1.</p></div></div></article>
+<article id="n140" class="c3" data-kind="редактура" data-area="Карточка" data-group="Вероятность" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n140">№ 140</a><span class="badge">Редактура</span><span>Вероятность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/prob_cind" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Условная независимость</h3><div class="minor">Карточка</div>
+ <blockquote>при общем шансе одного успеха 0,6</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Вероятность ровно одного успеха из двух равна (2 · 0,9 · 0,1 + 2 · 0,3 · 0,7)/2 = 0,30. Число 0,6 относится к заранее выбранному запуску.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В равной смеси вероятность успеха каждого запуска по отдельности равна 0,6. Вероятность двух успехов равна (0,81 + 0,09)/2 = 0,45, а ровно одного успеха из двух — 0,30.</p></div></div></article>
+<article id="n141" class="c3" data-kind="редактура" data-area="Карточка" data-group="Машинное обучение" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n141">№ 141</a><span class="badge">Редактура</span><span>Машинное обучение</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/m17" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Адаптация и активное обучение</h3><div class="minor">Карточка, пример с цифрами</div>
+ <blockquote>общая точность падает с 84 % до 66 % при неизменных весах.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В формуле веса групп как раз меняются с 0,8 и 0,2 на 0,2 и 0,8. Неизменные параметры модели сами по себе не гарантируют сохранения качества внутри групп.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Если доля прямых цифр снизилась с 80 % до 20 %, а точность внутри каждой группы осталась прежней, общая доля верных ответов снизилась с 84 % до 66 %. Изменились только веса групп в среднем.</p></div></div></article>
+<article id="n142" class="c3" data-kind="редактура" data-area="Статья" data-group="Нейросети и LLM" data-priority="3" data-track="m">
+ <div class="meta"><a class="num" href="#n142">№ 142</a><span class="badge">Редактура</span><span>Нейросети и LLM</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#3d/llm_return/0" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Дисконтированный возврат</h3><div class="minor">Статья · вводное определение</div>
+ <blockquote>Коэффициент дисконтирования γ определяет, во сколько раз уменьшается вес награды за каждый дополнительный шаг ожидания.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Вес умножают на γ. При γ = 0,5 вес уменьшается в два раза. При γ = 0 отношение прежнего веса к новому вообще не определено.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Каждый дополнительный шаг ожидания умножает вес награды на γ. При γ = 0 учитывается только ближайшая награда, при γ = 1 веса всех наград конечного эпизода одинаковы.</p></div></div></article>
+<article id="n143" class="c3" data-kind="редактура" data-area="Статья" data-group="Коллекции и память" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n143">№ 143</a><span class="badge">Редактура</span><span>Коллекции и память</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/set/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Множества</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>До первого шага оба набора пусты.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Слова «оба набора» легко отнести к expected и seen из программы. В начале в expected уже пять элементов. В доказательстве имеется в виду пустое seen и множество номеров из пустого префикса сообщений.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>До первого шага сообщений ещё нет и seen пусто. Множество ожидаемых номеров expected уже содержит числа от 1 до 5 и на протяжении обхода не меняется.</p></div></div></article>
+<article id="n144" class="c3" data-kind="редактура" data-area="Статья" data-group="Коллекции и память" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n144">№ 144</a><span class="badge">Редактура</span><span>Коллекции и память</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/list" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Списки</h3><div class="minor">Статья · самопроверка</div>
+ <blockquote>где каждый элемент снова пригоден для индексации.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Все элементы имеют тип int. Однако при использовании их как индексов исходного списка scores длины 5 обращения scores[5] и scores[7] вызовут IndexError.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>После extend список содержит целые числа [1, 2, 4, 5, 7]. Их можно использовать как индексы, если в целевом списке есть соответствующие позиции. Для scores из пяти оценок допустимы неотрицательные индексы от 0 до 4.</p></div></div><div class="bottom"><a href="https://docs.python.org/3/tutorial/introduction.html#lists" target="_blank" rel="noopener noreferrer">Справка · docs.python.org ↗</a></div></article>
+<article id="n145" class="c3" data-kind="редактура" data-area="Статья" data-group="Графы и пути" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n145">№ 145</a><span class="badge">Редактура</span><span>Графы и пути</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/bellman/6" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Алгоритм Беллмана — Форда</h3><div class="minor">Статья · интерпретация</div>
+ <blockquote>Копирование слоёв обходится в O(V(V + E)) времени.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Здесь на копирование отнесена стоимость всего алгоритма. dist.copy() переносит по V меток за каждый из V проходов независимо от E. Различие существенно при сравнении с обновлением на месте.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В показанном коде каждый из V проходов копирует V меток и проверяет E рёбер. На копирование уходит Θ(V²) времени, на проверку рёбер — Θ(VE). Суммарная оценка для двух слоёв равна Θ(V(V + E)).</p></div></div></article>
+<article id="n146" class="c3" data-kind="редактура" data-area="Статья" data-group="Графы и пути" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n146">№ 146</a><span class="badge">Редактура</span><span>Графы и пути</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/paths/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Восстановление пути</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>Когда впервые открываем вершину из слоя на расстоянии d, ей доступен путь длины d + 1.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Неясно, к какой вершине относится расстояние d. В слое d лежит вершина, из которой совершается переход. Вновь открытая вершина попадёт в следующий слой.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть при обработке вершины u на расстоянии d мы впервые обнаружили её соседа v. Добавив ребро u → v к кратчайшему пути до u, получим путь до v длины d + 1.</p></div></div></article>
+<article id="n147" class="c3" data-kind="редактура" data-area="Связь" data-group="Модель объектов и ООП" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n147">№ 147</a><span class="badge">Редактура</span><span>Модель объектов и ООП</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/inherit~abstract" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Наследование и композиция → Абстрактные базовые классы</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>При ошибках 1 и 3 оба наследника смогут использовать общий расчёт среднего 2.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Здесь можно перепутать отклонения и уже рассчитанные потери. Для одних и тех же отклонений 1 и 3 в статье Absolute получает среднее 2, а Squared получает 5.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>При отклонениях 1 и 3 оба наследника используют один метод mean. Для Absolute усредняются 1 и 3, результат равен 2. Для Squared усредняются 1 и 9, результат равен 5.</p></div></div></article>
+<article id="n148" class="c3" data-kind="редактура" data-area="Связь" data-group="Инженерия и конкурентность" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n148">№ 148</a><span class="badge">Редактура</span><span>Инженерия и конкурентность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/dict~patterns" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Словари → Фабрики и регистрация реализаций</h3><div class="minor">Пояснение к ребру</div>
+ <blockquote>При registry = {1: abs} выражение registry[1](-4) даёт 4.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Выбранная по ключу функция abs сразу вычисляет значение. В статье сравнивают реестр фабрик, где результатом первого вызова должна быть отдельная настроенная функция.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Пусть registry = {1: lambda cap: lambda d: min(abs(d), cap)}. Выражение cost = registry[1](3) создаёт правило с пределом 3. Затем cost(-4) возвращает 3.</p></div></div></article>
+<article id="n149" class="c3" data-kind="редактура" data-area="Статья" data-group="Инженерия и конкурентность" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n149">№ 149</a><span class="badge">Редактура</span><span>Инженерия и конкурентность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/patterns" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Фабрики и регистрация реализаций</h3><div class="minor">Статья · самопроверка</div>
+ <blockquote>Обе функции вычислят квадрат 9.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>«Квадрат 9» можно прочитать как 9². В тесте обе функции получают 3 и лишь затем ограничивают результат 9.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Обе функции сначала возведут 3 в квадрат и получат 9. Затем a(3) вернёт 6, а b(3) вернёт 2.</p></div></div></article>
+<article id="n150" class="c3" data-kind="редактура" data-area="Статья" data-group="Инженерия и конкурентность" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n150">№ 150</a><span class="badge">Редактура</span><span>Инженерия и конкурентность</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/loop/4" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Цикл событий asyncio</h3><div class="minor">Статья · формализация</div>
+ <blockquote>Регистрация через call_soon планирует однократный вызов. Для обработчиков, назначенных на один момент времени через call_at, такой гарантии взаимного порядка нет.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В первом предложении говорится о кратности вызова. Во втором предполагается уже названная гарантия порядка. Теряется ключевое условие, из которого следует порядок чисел в примере.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>Через call_soon обработчики планируются для однократного вызова и исполняются в порядке регистрации, если их не отменили. При одинаковом времени, заданном через call_at, взаимный порядок вызовов не определён.</p></div></div><div class="bottom"><a href="https://docs.python.org/3/library/asyncio-eventloop.html#asyncio.loop.call_soon" target="_blank" rel="noopener noreferrer">Справка · docs.python.org ↗</a></div></article>
+<article id="n151" class="c3" data-kind="редактура" data-area="Статья" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n151">№ 151</a><span class="badge">Редактура</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/transform/5" target="_blank" rel="noopener noreferrer">Открыть тему ↗</a></div>
+ <h3>Обучаемые преобразования fit и transform</h3><div class="minor">Статья · обоснование</div>
+ <blockquote>На обучающей части сумма отклонений равна сумме значений минус n средних, то есть нулю.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>В пределах одного столбца вычитают одно и то же среднее n раз. Разговор о нескольких средних затрудняет переход к формуле.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В каждом столбце из всех n значений вычитаем одно среднее μ. Сумма отклонений равна Σᵢ(xᵢ − μ) = Σᵢxᵢ − nμ = 0.</p></div></div></article>
+<article id="n152" class="c3" data-kind="редактура" data-area="Связь" data-group="ML на Python" data-priority="3" data-track="p">
+ <div class="meta"><a class="num" href="#n152">№ 152</a><span class="badge">Редактура</span><span>ML на Python</span>
+ <a class="open" href="https://nichegoneznaaal.github.io/evolution-atlas/?lang=ru#python/3d/sparse~monitor" target="_blank" rel="noopener noreferrer">Открыть связь ↗</a></div>
+ <h3>Разреженная таблица → Дрейф данных и мониторинг модели</h3><div class="minor">Дополнительное ребро</div>
+ <blockquote>максимумы блоков длины в степень двойки.</blockquote>
+ <div class="grid"><div class="problem"><b>Почему стоит изменить</b><p>Из фразы трудно понять, какие именно длины нужны для построения таблицы.</p></div>
+ <div class="solution"><b>Предлагаемая формулировка</b><p>В разреженной таблице заранее сохраняют максимумы для блоков длины 2ᵏ, где k — целое неотрицательное число и блок помещается в журнал. Первые допустимые длины равны 1, 2, 4 и 8.</p></div></div></article>
+</section>
+<footer>Evolution Atlas · 5.8.0 &nbsp; / &nbsp; Предложения для русской версии. Материалы сайта остались без изменений.</footer>
+</main><a href="#top" class="totop" aria-label="К началу страницы">↑</a>
+<script>
+const $=id=>document.getElementById(id)
+const search=$('search'), track=$('track'),group=$('group'),area=$('area'),first=$('first'),edges=$('onlyedge')
+const buttons=[...document.querySelectorAll('[data-type]')]
+const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ')
+const cards=[...document.querySelectorAll('article')].map(el=>({el,data:el.dataset,txt:norm(el.innerText||el.textContent)}))
+let kind='', urgent=false
+function apply(){
+ const words=norm(search.value).trim().split(' ').filter(Boolean)
+ let n=0
+ for(const {el,data:d,txt} of cards){
+  const show=(!kind||d.kind===kind)&&(!urgent||d.priority==='1')&&(!track.value||d.track===track.value)&&(!group.value||d.group===group.value)&&(!area.value||area.value===d.area)&&words.every(w=>txt.includes(w))
+  el.hidden=!show
+  if(show)n++
+ }
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(kind===b.dataset.type)))
+ first.setAttribute('aria-pressed',String(urgent))
+ edges.setAttribute('aria-pressed',String(area.value==='Связь'))
+ $('status').textContent='Показано '+n+' из '+cards.length
+ $('none').hidden=!!n
+}
+function reset(){search.value=track.value=group.value=area.value=kind='';urgent=false;for(const opt of group.querySelectorAll('option'))opt.hidden=false;apply()}
+buttons.forEach(b=>b.onclick=()=>{kind=kind===b.dataset.type?'':b.dataset.type;if(kind!=='ошибка')urgent=false;apply()})
+first.onclick=()=>{urgent=!urgent;if(urgent)kind='';apply()}
+edges.onclick=()=>{area.value=area.value==='Связь'?'':'Связь';apply()}
+$('reset').onclick=reset
+track.onchange=()=>{group.value='';for(const opt of group.querySelectorAll('option'))opt.hidden=!!(track.value&&opt.value&&opt.dataset.track!==track.value);apply()}
+group.onchange=area.onchange=search.oninput=apply
+document.querySelectorAll('.focus a').forEach(a=>a.addEventListener('click',reset))
+apply()
+</script></body></html>
